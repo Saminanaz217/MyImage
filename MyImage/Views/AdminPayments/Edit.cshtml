@@ -1,0 +1,99 @@
+@model MyImage.Models.Payment
+@{
+ ViewData["Title"] = "Edit Payment";
+}
+/* Dashboard Layout */
+.dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+    gap: 20px;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: rgba(255,255,255,0.04);
+    border-right: 1px solid rgba(200,170,80,0.2);
+    padding: 25px 15px;
+    border-radius: 15px;
+}
+
+.sidebar h2 {
+    color: #f0e4b0;
+    font-size: 20px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.sidebar a {
+<Style>
+    text-decoration: none;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+        background: rgba(200,170,80,0.15);
+        color: #f0e4b0;
+    }
+
+    /* Content */
+    .dashboard-content {
+        flex: 1;
+    }
+
+    /* Mobile */
+    @@media(max-width:768px) {
+        .dashboard-wrapper {
+            flex-direction: column;
+        }
+
+        .sidebar {
+            width: 100%;
+        }
+    }
+</Style>
+
+
+
+<div class="sidebar">
+
+    <h2>Admin Panel</h2>
+    <a asp-controller="Admin" asp-action="Dashboard">Dashboard</a>
+    <a asp-controller="AdminUsers" asp-action="Index">Users</a>
+    <a asp-controller="AdminOrders" asp-action="Index">Orders</a>
+    <a asp-controller="AdminPayments" asp-action="Index">Payments</a>
+    <a asp-controller="Admin" asp-action="AddPrintSize">Print Sizes</a>
+    <a asp-controller="Admin" asp-action="PrintSize">View Print Sizes</a>
+    <a asp-controller="Admin" asp-action="Logout">Logout</a>
+
+</div>
+
+<h2>Edit Payment</h2>
+<form asp-action="Edit">
+ <input type="hidden" asp-for="PaymentId" />
+ <div class="form-group">
+ <label asp-for="OrderId"></label>
+ <select asp-for="OrderId" class="form-control" asp-items="@(new SelectList(ViewBag.Orders, "OrderId", "OrderId"))"></select>
+ </div>
+ <div class="form-group">
+ <label asp-for="PaymentMethod"></label>
+ <input asp-for="PaymentMethod" class="form-control" />
+ </div>
+ <div class="form-group">
+ <label asp-for="CardNumber"></label>
+ <input asp-for="CardNumber" class="form-control" />
+ </div>
+ <div class="form-group">
+ <label asp-for="PaymentStatus"></label>
+ <input asp-for="PaymentStatus" class="form-control" />
+ </div>
+ <div class="form-group">
+ <label asp-for="PaymentDate"></label>
+ <input asp-for="PaymentDate" class="form-control" type="datetime-local" />
+ </div>
+ <button type="submit" class="btn btn-primary">Save</button>
+ <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</form>

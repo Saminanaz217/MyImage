@@ -1,0 +1,342 @@
+﻿@using Microsoft.AspNetCore.Http
+@{
+ var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MyImage</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/MyImage.styles.css" asp-append-version="true" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0d1b2a 0%, #1a2e45 60%, #0d1b2a 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #d4c080;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 1.1rem 5%;
+            background: rgba(10,22,40,0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--navy-border);
+        }
+        .logo {
+            display: flex; align-items: center; gap: 0.55rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem; font-weight: 800;
+            color: var(--white); text-decoration: none;
+        }
+        .logo span { color: var(--gold); }
+        .logo-icon {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: var(--gold-dim);
+            border: 1.5px solid var(--gold);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem;
+        }
+        .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+        .nav-links a {
+            color: var(--text-muted); text-decoration: none;
+            font-size: 0.9rem; font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-cta {
+            background: var(--gold); color: #0a1628 !important;
+            padding: 0.5rem 1.3rem; border-radius: 8px;
+            font-weight: 700 !important; transition: background 0.2s !important;
+        }
+        .nav-cta:hover { background: var(--gold-light) !important; }
+        /* ── Main content ── */
+        .container {
+            flex: 1;
+        }
+
+        main {
+            padding-top: 2rem;
+            animation: fadeIn 0.5s ease both;
+        }
+
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── Footer ── */
+        footer {
+            border-top: 1px solid rgba(200, 170, 80, 0.15) !important;
+            background: rgba(13, 27, 42, 0.8);
+            padding: 1rem 0;
+            margin-top: auto;
+        }
+
+            footer .container {
+                font-size: 13px;
+                color: rgba(200, 170, 80, 0.4);
+                flex: unset;
+            }
+
+            footer a {
+                color: rgba(200, 170, 80, 0.55);
+                text-decoration: none;
+                transition: color 0.2s;
+            }
+
+                footer a:hover {
+                    color: #c8aa50;
+                }
+
+        /* ── Global headings & text ── */
+        h1, h2, h3, h4, h5, h6 {
+            color: #f0e4b0;
+            font-weight: 500;
+        }
+
+        p, span, label {
+            color: #c4b070;
+        }
+
+        a {
+            color: #c8aa50;
+            transition: color 0.2s;
+        }
+
+            a:hover {
+                color: #f0d870;
+            }
+
+        /* ── Cards (if used in pages) ── */
+        .card {
+            background: rgba(255, 255, 255, 0.04) !important;
+            border: 1px solid rgba(200, 170, 80, 0.2) !important;
+            border-radius: 14px !important;
+            color: #d4c080;
+        }
+
+        .card-header {
+            background: rgba(200, 170, 80, 0.08) !important;
+            border-bottom: 1px solid rgba(200, 170, 80, 0.15) !important;
+            color: #f0e4b0 !important;
+            font-weight: 500;
+        }
+
+        /* ── Tables ── */
+        .table {
+            color: #c4b070 !important;
+        }
+
+            .table thead th {
+                color: #c8aa50 !important;
+                border-bottom: 1px solid rgba(200, 170, 80, 0.25) !important;
+                font-weight: 500;
+                font-size: 12px;
+                letter-spacing: 0.6px;
+                text-transform: uppercase;
+            }
+
+            .table tbody tr {
+                border-bottom: 1px solid rgba(200, 170, 80, 0.08) !important;
+                transition: background 0.2s;
+            }
+
+                .table tbody tr:hover {
+                    background: rgba(200, 170, 80, 0.05) !important;
+                }
+
+            .table td, .table th {
+                border-color: rgba(200, 170, 80, 0.1) !important;
+                padding: 10px 12px;
+            }
+
+        /* ── Buttons (global Bootstrap override) ── */
+        .btn-primary {
+            background: linear-gradient(135deg, #c8aa50, #a8880a) !important;
+            border: none !important;
+            color: #0d1b2a !important;
+            font-weight: 600 !important;
+            border-radius: 10px !important;
+            transition: transform 0.15s, opacity 0.2s, box-shadow 0.2s !important;
+        }
+
+            .btn-primary:hover {
+                opacity: 0.88 !important;
+                transform: translateY(-1px) !important;
+                box-shadow: 0 6px 20px rgba(200, 170, 80, 0.28) !important;
+            }
+
+            .btn-primary:active {
+                transform: scale(0.98) !important;
+            }
+
+        .btn-secondary {
+            background: rgba(200, 170, 80, 0.1) !important;
+            border: 1px solid rgba(200, 170, 80, 0.3) !important;
+            color: #c8aa50 !important;
+            border-radius: 10px !important;
+        }
+
+            .btn-secondary:hover {
+                background: rgba(200, 170, 80, 0.18) !important;
+                color: #f0e4b0 !important;
+            }
+
+        .btn-danger {
+            background: rgba(220, 60, 60, 0.15) !important;
+            border: 1px solid rgba(220, 60, 60, 0.35) !important;
+            color: #f08080 !important;
+            border-radius: 10px !important;
+        }
+
+            .btn-danger:hover {
+                background: rgba(220, 60, 60, 0.28) !important;
+            }
+
+        /* ── Form controls (global) ── */
+        .form-control, .form-select {
+            background: rgba(255, 255, 255, 0.06) !important;
+            border: 1px solid rgba(200, 170, 80, 0.22) !important;
+            border-radius: 10px !important;
+            color: #f0e4b0 !important;
+            font-family: 'Inter', sans-serif;
+        }
+
+            .form-control::placeholder {
+                color: rgba(200, 170, 80, 0.3) !important;
+            }
+
+            .form-control:focus, .form-select:focus {
+                border-color: rgba(200, 170, 80, 0.65) !important;
+                background: rgba(255, 255, 255, 0.09) !important;
+                box-shadow: 0 0 0 3px rgba(200, 170, 80, 0.12) !important;
+                color: #f0e4b0 !important;
+            }
+
+            .form-select option {
+                background: #1a2e45;
+                color: #f0e4b0;
+            }
+
+        .control-label, .form-label {
+            font-size: 11px !important;
+            font-weight: 500 !important;
+            color: rgba(200, 170, 80, 0.75) !important;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+        }
+
+        /* ── Alerts ── */
+        .alert-danger {
+            background: rgba(240, 100, 100, 0.1) !important;
+            border: 1px solid rgba(240, 100, 100, 0.3) !important;
+            color: #f08080 !important;
+            border-radius: 10px !important;
+        }
+
+        .alert-success {
+            background: rgba(80, 200, 120, 0.1) !important;
+            border: 1px solid rgba(80, 200, 120, 0.3) !important;
+            color: #80e0a0 !important;
+            border-radius: 10px !important;
+        }
+
+        .text-danger {
+            color: #f08080 !important;
+        }
+
+        .text-muted {
+            color: rgba(200, 170, 80, 0.4) !important;
+        }
+
+        /* ── Scrollbar ── */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0d1b2a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(200, 170, 80, 0.25);
+            border-radius: 3px;
+        }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: rgba(200, 170, 80, 0.45);
+            }
+    </style>
+</head>
+<body>
+    @if (string.Equals(currentController, "Home", System.StringComparison.OrdinalIgnoreCase))
+    {
+    <nav>
+        <a asp-controller="Home" asp-action="Index" class="logo">
+            <span class="logo-icon">📷</span>
+            My<span>Image</span>
+        </a>
+        <ul class="nav-links">
+            <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+            <li><a asp-controller="Home" asp-action="HowItWorks">How It Works</a></li>
+            <li><a asp-controller="Home" asp-action="PrintSizes">Print Sizes</a></li>
+            <li><a asp-controller="Home" asp-action="Products">Products</a></li>
+            <li><a asp-controller="Home" asp-action="Checkout">Checkout</a></li>
+            <li><a asp-controller="Home" asp-action="List">My Orders</a></li>
+
+            @{
+              var userId = Context.Session.GetString("UserId");
+              var userName = Context.Session.GetString("UserName");
+            }
+
+            @if (!string.IsNullOrEmpty(userId))
+            {
+                <li><span style="color:#c8aa50; font-weight:600;">Hello, @userName</span></li>
+                <li><a asp-controller="Home" asp-action="Logout">Logout</a></li>
+            }
+            else
+            {
+                <li><a asp-controller="Home" asp-action="Login">Login</a></li>
+                <li><a asp-controller="Home" asp-action="Signup" class="nav-cta">Get Started</a></li>
+            }
+        </ul>
+    </nav>
+    }
+
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

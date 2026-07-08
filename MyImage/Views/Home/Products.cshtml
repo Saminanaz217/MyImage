@@ -1,0 +1,387 @@
+﻿@model IEnumerable<MyImage.Models.PrintSize>
+@{
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Prints – MyImage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+        :root {
+            --navy-deep: #0a1628; --navy-mid: #0f1f3d; --navy-card: #132040;
+            --navy-hover: #172647; --navy-border: #1e3058;
+            --gold: #c9a227; --gold-light: #e2bc4e;
+            --gold-dim: rgba(201,162,39,0.13); --gold-border: rgba(201,162,39,0.35);
+            --text-primary: #e8ecf4; --text-muted: #7a91b8;
+            --danger: #e05252; --success: #3dbf7f;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--navy-deep); color: var(--text-primary); min-height:100vh; }
+        nav { position: sticky; top:0; z-index:100; display: flex; align-items: center; justify-content: space-between; padding:1rem 3%; background: rgba(10,22,40,0.92); backdrop-filter: blur(14px); border-bottom:1px solid var(--navy-border); }
+        .logo { font-family: 'Playfair Display', serif; font-size:1.4rem; font-weight:800; color: #fff; text-decoration: none; display: flex; align-items: center; gap:0.5rem; }
+        .logo span { color: var(--gold); }
+        .logo-icon { width:32px; height:32px; border-radius:50%; background: var(--gold-dim); border:1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size:1rem; }
+        .nav-right { display: flex; align-items: center; gap:1.2rem; }
+        .nav-user { font-size:0.85rem; color: var(--text-muted); }
+        .nav-user strong { color: var(--text-primary); }
+        .btn-sm { padding:0.4rem 1rem; border-radius:8px; font-size:0.82rem; font-weight:600; text-decoration: none; cursor: pointer; border: none; }
+        .btn-ghost { background: transparent; color: var(--text-muted); border:1px solid var(--navy-border); }
+        .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+        .page-wrapper { display: grid; grid-template-columns:1fr 340px; gap:1.5rem; max-width:1300px; margin:0 auto; padding:2rem 2%; align-items: start; }
+        .left-panel { display: flex; flex-direction: column; gap:1.5rem; }
+        .upload-zone { background: var(--navy-card); border:2px dashed var(--navy-border); border-radius:16px; padding:3rem 2rem; text-align: center; cursor: pointer; transition: border-color 0.2s, background 0.2s; position: relative; }
+        .upload-zone:hover, .upload-zone.drag-over { border-color: var(--gold); background: rgba(201,162,39,0.04); }
+        .upload-zone input[type="file"] { position: absolute; inset:0; opacity:0; cursor: pointer; width:100%; height:100%; }
+        .upload-ico { width:64px; height:64px; border-radius:16px; background: var(--gold-dim); border:1.5px solid var(--gold-border); display: flex; align-items: center; justify-content: center; font-size:1.8rem; margin:0 auto 1.2rem; }
+        .upload-zone h3 { font-size:1rem; font-weight:600; color: var(--text-primary); margin-bottom:0.4rem; }
+        .upload-zone p { font-size:0.83rem; color: var(--text-muted); }
+        .upload-zone .upload-hint { margin-top:1.2rem; display: inline-block; background: var(--gold); color: #0a1628; padding:0.5rem 1.4rem; border-radius:8px; font-weight:700; font-size:0.85rem; pointer-events: none; }
+        .panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom:1rem; }
+        .panel-header h2 { font-size:1rem; font-weight:700; color: var(--text-primary); }
+        .badge { background: var(--gold-dim); border:1px solid var(--gold-border); color: var(--gold); border-radius:20px; padding:0.2rem 0.7rem; font-size:0.75rem; font-weight:600; }
+        .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap:1rem; }
+        .photo-card { background: var(--navy-card); border:1px solid var(--navy-border); border-radius:14px; overflow: hidden; transition: border-color 0.2s; }
+        .photo-card:hover { border-color: var(--gold-border); }
+        .photo-card.selected { border-color: var(--gold); }
+        .photo-preview { position: relative; width:100%; padding-top:65%; background: var(--navy-mid); overflow: hidden; }
+        .photo-preview img { position: absolute; inset:0; width:100%; height:100%; object-fit: cover; }
+        .photo-preview .photo-name { position: absolute; bottom:0; left:0; right:0; background: linear-gradient(transparent, rgba(10,22,40,0.9)); padding:1.5rem 0.8rem 0.6rem; font-size:0.75rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .photo-remove { position: absolute; top:0.5rem; right:0.5rem; width:26px; height:26px; border-radius:50%; background: rgba(224,82,82,0.85); border: none; color: #fff; font-size:0.9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity:0; transition: opacity 0.2s; }
+        .photo-card:hover .photo-remove { opacity:1; }
+        .upload-status { position: absolute; top:0.5rem; left:0.5rem; background: rgba(10,22,40,0.85); border-radius:6px; padding:0.2rem 0.6rem; font-size:0.68rem; font-weight:600; }
+        .upload-status.pending { color: var(--gold-light); }
+        .upload-status.done { color: var(--success); }
+        .upload-status.failed { color: var(--danger); }
+        .print-options { padding:1rem; display: flex; flex-direction: column; gap:0.75rem; }
+        .size-row { display: flex; align-items: center; gap:0.6rem; background: var(--navy-mid); border-radius:10px; padding:0.6rem 0.8rem; border:1px solid var(--navy-border); transition: border-color 0.2s; }
+        .size-row:hover { border-color: var(--gold-border); }
+        .size-check { width:16px; height:16px; border-radius:4px; accent-color: var(--gold); cursor: pointer; flex-shrink:0; }
+        .size-label { font-size:0.82rem; color: var(--text-primary); font-weight:500; flex:1; }
+        .size-price { font-size:0.78rem; color: var(--gold); font-weight:600; }
+        .qty-control { display: flex; align-items: center; gap:0.4rem; }
+        .qty-btn { width:22px; height:22px; border-radius:6px; background: var(--navy-border); border: none; color: var(--text-primary); font-size:0.85rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
+        .qty-btn:hover { background: var(--gold); color: #0a1628; }
+        .qty-val { font-size:0.82rem; font-weight:600; min-width:18px; text-align: center; }
+        .card-subtotal { display: flex; justify-content: space-between; align-items: center; padding-top:0.5rem; border-top:1px solid var(--navy-border); font-size:0.82rem; }
+        .card-subtotal span { color: var(--text-muted); }
+        .card-subtotal strong { color: var(--gold-light); font-size:0.9rem; }
+        .empty-state { background: var(--navy-card); border:1px dashed var(--navy-border); border-radius:14px; padding:4rem 2rem; text-align: center; color: var(--text-muted); }
+        .empty-state .ico { font-size:2.5rem; margin-bottom:0.8rem; opacity:0.4; }
+        .empty-state p { font-size:0.9rem; }
+        .summary-panel { background: var(--navy-card); border:1px solid var(--navy-border); border-radius:16px; padding:1.6rem; position: sticky; top:80px; }
+        .summary-panel h2 { font-family: 'Playfair Display', serif; font-size:1.2rem; font-weight:700; color: var(--text-primary); margin-bottom:1.4rem; padding-bottom:1rem; border-bottom:1px solid var(--navy-border); }
+        .summary-lines { display: flex; flex-direction: column; gap:0.5rem; min-height:60px; }
+        .summary-line { display: flex; justify-content: space-between; align-items: flex-start; font-size:0.82rem; gap:0.5rem; }
+        .summary-line .sl-name { color: var(--text-muted); flex:1; }
+        .summary-line .sl-val { color: var(--text-primary); font-weight:500; white-space: nowrap; }
+        .summary-empty { font-size:0.83rem; color: var(--text-muted); text-align: center; padding:1rem 0; }
+        .summary-divider { border: none; border-top:1px solid var(--navy-border); margin:1.2rem 0; }
+        .summary-total { display: flex; justify-content: space-between; align-items: center; margin-bottom:1.4rem; }
+        .summary-total span { font-size:0.9rem; color: var(--text-muted); font-weight:600; }
+        .summary-total strong { font-size:1.4rem; color: var(--gold); font-family: 'Playfair Display', serif; }
+        .btn-checkout { width:100%; padding:0.9rem; background: var(--gold); color: #0a1628; border: none; border-radius:10px; font-size:1rem; font-weight:700; cursor: pointer; transition: background 0.2s, transform 0.15s; display: flex; align-items: center; justify-content: center; gap:0.5rem; }
+        .btn-checkout:hover { background: var(--gold-light); transform: translateY(-1px); }
+        .btn-checkout:disabled { background: var(--navy-border); color: var(--text-muted); cursor: not-allowed; transform: none; }
+        .secure-note { margin-top:0.9rem; text-align: center; font-size:0.75rem; color: var(--text-muted); display: flex; align-items: center; justify-content: center; gap:0.4rem; }
+        .payment-icons { display: flex; gap:0.5rem; margin-top:1.2rem; flex-wrap: wrap; }
+        .payment-icon { background: var(--navy-mid); border:1px solid var(--navy-border); border-radius:6px; padding:0.3rem 0.6rem; font-size:0.72rem; color: var(--text-muted); font-weight:500; }
+        .toast { position: fixed; bottom:2rem; left:50%; transform: translateX(-50%) translateY(100px); background: var(--success); color: #fff; padding:0.7rem 1.5rem; border-radius:10px; font-size:0.88rem; font-weight:600; box-shadow:0 8px 30px rgba(0,0,0,0.3); transition: transform 0.3s cubic-bezier(.22,1,.36,1); z-index:200; }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+        .toast.error { background: var(--danger); }
+        @@media (max-width:900px) { .page-wrapper { grid-template-columns:1fr; } .summary-panel { position: static; } }
+        @@media (max-width:500px) { .photo-grid { grid-template-columns:1fr; } }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="/" class="logo">
+        <span class="logo-icon">📷</span>
+        My<span>Image</span>
+    </a>
+    <div class="nav-right">
+        <span class="nav-user">Hello, <strong>@(ViewBag.Username ?? "User")</strong></span>
+        <a asp-controller="Home" asp-action="Index" class="btn-sm btn-ghost">Home</a>
+        <a asp-controller="Home" asp-action="Logout" class="btn-sm btn-ghost">Logout</a>
+    </div>
+</nav>
+
+<div class="page-wrapper">
+    <div class="left-panel">
+        <div class="upload-zone" id="uploadZone">
+            <input type="file" id="fileInput" accept="image/jpeg,image/jpg" multiple />
+            <div class="upload-ico">📁</div>
+            <h3>Upload your photos</h3>
+            <p>JPEG files only &nbsp;·&nbsp; Multiple files supported</p>
+            <span class="upload-hint">Browse Files</span>
+        </div>
+
+        <div id="photoSection" style="display:none;">
+            <div class="panel-header">
+                <h2>Your Photos</h2>
+                <span class="badge" id="photoCount">0 photos</span>
+            </div>
+            <div class="photo-grid" id="photoGrid"></div>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+            <div class="ico">🖼️</div>
+            <p>No photos uploaded yet.<br/>Add some JPEG files above to get started.</p>
+        </div>
+    </div>
+
+    <div class="summary-panel">
+        <h2>Order Summary</h2>
+        <div class="summary-lines" id="summaryLines">
+            <p class="summary-empty">No items yet</p>
+        </div>
+        <hr class="summary-divider" />
+        <div class="summary-total">
+            <span>Total</span>
+            <strong id="totalPrice">Rs. 0.00</strong>
+        </div>
+        <button class="btn-checkout" id="checkoutBtn" disabled onclick="handleCheckout()">
+            🛒 Proceed to Checkout
+        </button>
+        <p class="secure-note">🔒 Payments are encrypted end-to-end</p>
+        <div class="payment-icons">
+            <span class="payment-icon">💳 Credit Card</span>
+            <span class="payment-icon">🏦 Branch Payment</span>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    // ✅ DB se aa raha hai — SQL Server PrintSize table
+    const SIZES = @Html.Raw(
+        System.Text.Json.JsonSerializer.Serialize(
+            Model.Select(s => new {
+                id = s.SizeId.ToString(),
+                label = s.SizeName,
+                price = s.Price
+            })
+        )
+    );
+
+    const photos = {};
+    let photoSeq = 0;
+
+    const fileInput = document.getElementById('fileInput');
+    const uploadZone = document.getElementById('uploadZone');
+
+    fileInput.addEventListener('change', e => addFiles(e.target.files));
+    uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
+    uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+    uploadZone.addEventListener('drop', e => {
+        e.preventDefault(); uploadZone.classList.remove('drag-over');
+        addFiles(e.dataTransfer.files);
+    });
+
+    function addFiles(files) {
+        [...files].forEach(file => {
+            if (!file.type.match(/jpeg|jpg/i)) return;
+            const id = 'p' + (++photoSeq);
+            const reader = new FileReader();
+            reader.onload = ev => {
+                photos[id] = {
+                    file,
+                    src: ev.target.result,
+                    sizes: {},
+                    uploadStatus: 'pending', // pending | done | failed
+                    serverFileName: null
+                };
+                renderPhoto(id);
+                refreshUI();
+                uploadToServer(id, file);
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    // 👉 Naya function: file ko turant server ke temp folder mein bhejta hai
+    async function uploadToServer(id, file) {
+        const formData = new FormData();
+        formData.append('file', file);
+
+        try {
+            const res = await fetch('@Url.Action("UploadTemp", "Home")', {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!res.ok) throw new Error('Upload failed');
+
+            const data = await res.json();
+
+            if (photos[id]) {
+                photos[id].uploadStatus = 'done';
+                photos[id].serverFileName = data.fileName;
+                updateUploadStatus(id, 'done');
+            }
+        } catch (err) {
+            console.error('Upload failed for', file.name, err);
+            if (photos[id]) {
+                photos[id].uploadStatus = 'failed';
+                updateUploadStatus(id, 'failed');
+            }
+            showToast('⚠ Upload failed: ' + file.name, true);
+        }
+    }
+
+    function updateUploadStatus(id, status) {
+        const el = document.getElementById('status-' + id);
+        if (!el) return;
+        el.className = 'upload-status ' + status;
+        el.textContent = status === 'done' ? '✓ Uploaded' : status === 'failed' ? '✕ Failed' : '⏳ Uploading…';
+    }
+
+    function renderPhoto(id) {
+        const p = photos[id];
+        const grid = document.getElementById('photoGrid');
+        const card = document.createElement('div');
+        card.className = 'photo-card';
+        card.id = 'card-' + id;
+        card.innerHTML = `
+            <div class="photo-preview">
+                <img src="${p.src}" alt="${p.file.name}" />
+                <span class="upload-status pending" id="status-${id}">⏳ Uploading…</span>
+                <div class="photo-name">${p.file.name}</div>
+                <button class="photo-remove" onclick="removePhoto('${id}')" title="Remove">✕</button>
+            </div>
+            <div class="print-options">
+                ${SIZES.map(s => `
+                    <div class="size-row" id="row-${id}-${s.id}">
+                        <input type="checkbox" class="size-check" id="chk-${id}-${s.id}"
+                            onchange="toggleSize('${id}','${s.id}',this.checked)" />
+                        <label class="size-label" for="chk-${id}-${s.id}">${s.label}"</label>
+                        <span class="size-price">Rs. ${s.price}</span>
+                        <div class="qty-control" id="qty-${id}-${s.id}" style="display:none;">
+                            <button class="qty-btn" onclick="changeQty('${id}','${s.id}',-1)">−</button>
+                            <span class="qty-val" id="qv-${id}-${s.id}">1</span>
+                            <button class="qty-btn" onclick="changeQty('${id}','${s.id}',1)">+</button>
+                        </div>
+                    </div>`).join('')}
+                <div class="card-subtotal">
+                    <span>Photo subtotal</span>
+                    <strong id="sub-${id}">Rs. 0.00</strong>
+                </div>
+            </div>`;
+        grid.appendChild(card);
+    }
+
+    function removePhoto(id) {
+        delete photos[id];
+        const card = document.getElementById('card-' + id);
+        if (card) card.remove();
+        refreshUI();
+    }
+
+    function toggleSize(pid, sid, checked) {
+        const p = photos[pid];
+        if (!p) return;
+        if (checked) { p.sizes[sid] = p.sizes[sid] || 1; }
+        else { delete p.sizes[sid]; }
+        const qtyEl = document.getElementById('qty-' + pid + '-' + sid);
+        if (qtyEl) qtyEl.style.display = checked ? 'flex' : 'none';
+        if (checked) setQtyDisplay(pid, sid, p.sizes[sid]);
+        refreshUI();
+    }
+
+    function changeQty(pid, sid, delta) {
+        const p = photos[pid];
+        if (!p || !p.sizes[sid]) return;
+        p.sizes[sid] = Math.max(1, (p.sizes[sid] || 1) + delta);
+        setQtyDisplay(pid, sid, p.sizes[sid]);
+        refreshUI();
+    }
+
+    function setQtyDisplay(pid, sid, val) {
+        const el = document.getElementById('qv-' + pid + '-' + sid);
+        if (el) el.textContent = val;
+    }
+
+    function refreshUI() {
+        const ids = Object.keys(photos);
+        document.getElementById('photoSection').style.display = ids.length ? 'block' : 'none';
+        document.getElementById('emptyState').style.display = ids.length ? 'none' : 'block';
+        document.getElementById('photoCount').textContent = ids.length + ' photo' + (ids.length !== 1 ? 's' : '');
+
+        let grandTotal = 0;
+        const lines = [];
+
+        ids.forEach(pid => {
+            const p = photos[pid];
+            let sub = 0;
+            Object.entries(p.sizes).forEach(([sid, qty]) => {
+                const size = SIZES.find(s => s.id === sid);
+                if (size) {
+                    const cost = size.price * qty;
+                    sub += cost;
+                    lines.push({
+                        name: `${p.file.name.substring(0,18)}… — ${size.label}" × ${qty}`,
+                        val: `Rs. ${cost.toFixed(2)}`
+                    });
+                }
+            });
+            grandTotal += sub;
+            const subEl = document.getElementById('sub-' + pid);
+            if (subEl) subEl.textContent = 'Rs. ' + sub.toFixed(2);
+        });
+
+        const sl = document.getElementById('summaryLines');
+        sl.innerHTML = lines.length === 0
+            ? '<p class="summary-empty">Select a size on any photo</p>'
+            : lines.map(l => `<div class="summary-line"><span class="sl-name">${l.name}</span><span class="sl-val">${l.val}</span></div>`).join('');
+
+        document.getElementById('totalPrice').textContent = 'Rs. ' + grandTotal.toFixed(2);
+
+        // Checkout tab check karo — koi upload pending/failed to na ho
+        const anyPending = ids.some(pid => photos[pid].uploadStatus === 'pending');
+        document.getElementById('checkoutBtn').disabled = grandTotal === 0 || anyPending;
+    }
+
+    function handleCheckout() {
+        const ids = Object.keys(photos);
+        const hasOrder = ids.some(pid => Object.keys(photos[pid].sizes).length > 0);
+        if (!hasOrder) return;
+
+        const notUploaded = ids.some(pid => photos[pid].uploadStatus !== 'done');
+        if (notUploaded) {
+            showToast('⚠ Kuch photos abhi upload ho rahi hain, thoda intezaar karein', true);
+            return;
+        }
+
+        const order = ids.map(pid => {
+            const p = photos[pid];
+            return {
+                fileName: p.serverFileName,       // 👈 server pe saved naam
+                originalFileName: p.file.name,
+                sizes: Object.entries(p.sizes).map(([sid, qty]) => {
+                    const s = SIZES.find(x => x.id === sid);
+                    return { size: s.label, qty, unitPrice: s.price };
+                })
+            };
+        }).filter(o => o.sizes.length > 0);
+
+        sessionStorage.setItem('pendingOrder', JSON.stringify(order));
+
+        showToast('✓ Redirecting to checkout…');
+        setTimeout(() => { window.location.href = '@Url.Action("Checkout", "Home")'; }, 1200);
+    }
+
+    function showToast(msg, isError) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.className = 'toast show' + (isError ? ' error' : '');
+        setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    refreshUI();
+</script>
+</body>
+</html>

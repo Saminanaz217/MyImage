@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="150" viewBox="00200150" fill="none">
+ <rect width="200" height="150" rx="12" fill="#0f1f3d"/>
+ <g fill="#7a91b8">
+ <path d="M30110 L7060 L10095 L14040 L17080 L170110 H30 Z" opacity="0.9"/>
+ </g>
+ <text x="100" y="135" font-family="Inter, sans-serif" font-size="12" fill="#c9a227" text-anchor="middle">Image not found</text>
+</svg>

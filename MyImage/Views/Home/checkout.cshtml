@@ -1,0 +1,271 @@
+﻿@{
+    ViewData["Title"] = "Checkout – MyImage";
+}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout – MyImage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --navy-deep: #0a1628; --navy-mid: #0f1f3d; --navy-card: #132040;
+            --navy-border: #1e3058; --gold: #c9a227; --gold-light: #e2bc4e;
+            --gold-dim: rgba(201,162,39,0.13); --gold-border: rgba(201,162,39,0.35);
+            --text-primary: #e8ecf4; --text-muted: #7a91b8;
+            --danger: #e05252; --success: #3dbf7f;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--navy-deep); color: var(--text-primary); min-height: 100vh; }
+        nav { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1rem 3%; background: rgba(10,22,40,0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--navy-border); }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+        .logo span { color: var(--gold); }
+        .logo-icon { width: 32px; height: 32px; border-radius: 50%; background: var(--gold-dim); border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+        .nav-right { display: flex; align-items: center; gap: 1.2rem; }
+        .btn-sm { padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600; text-decoration: none; cursor: pointer; border: none; background: transparent; color: var(--text-muted); border: 1px solid var(--navy-border); }
+        .btn-sm:hover { border-color: var(--gold); color: var(--gold); }
+
+        .page-wrapper { display: grid; grid-template-columns: 1fr 360px; gap: 1.5rem; max-width: 1100px; margin: 0 auto; padding: 2.5rem 2%; align-items: start; }
+
+        /* ── LEFT: FORM ── */
+        .form-panel { display: flex; flex-direction: column; gap: 1.5rem; }
+
+        .form-card { background: var(--navy-card); border: 1px solid var(--navy-border); border-radius: 16px; padding: 1.8rem; }
+        .form-card h2 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 1.4rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--navy-border); display: flex; align-items: center; gap: 0.5rem; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-grid.full { grid-template-columns: 1fr; }
+
+        .field { display: flex; flex-direction: column; gap: 0.4rem; }
+        .field label { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase; }
+        .field input, .field textarea, .field select {
+            background: var(--navy-mid); border: 1px solid var(--navy-border);
+            border-radius: 10px; padding: 0.75rem 1rem;
+            color: var(--text-primary); font-size: 0.88rem; font-family: 'Inter', sans-serif;
+            outline: none; transition: border-color 0.2s;
+            width: 100%;
+        }
+        .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--gold); }
+        .field input::placeholder, .field textarea::placeholder { color: var(--text-muted); }
+        .field textarea { resize: vertical; min-height: 80px; }
+        .field select option { background: var(--navy-mid); }
+
+        /* Payment method cards */
+        .payment-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+        .payment-opt { display: flex; align-items: center; gap: 0.8rem; background: var(--navy-mid); border: 1.5px solid var(--navy-border); border-radius: 12px; padding: 1rem; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+        .payment-opt:hover { border-color: var(--gold-border); }
+        .payment-opt.active { border-color: var(--gold); background: var(--gold-dim); }
+        .payment-opt input[type="radio"] { accent-color: var(--gold); width: 16px; height: 16px; flex-shrink: 0; }
+        .payment-opt-text strong { display: block; font-size: 0.88rem; font-weight: 600; color: var(--text-primary); }
+        .payment-opt-text span { font-size: 0.75rem; color: var(--text-muted); }
+
+        /* Credit card fields */
+        #creditCardFields { display: none; margin-top: 1rem; }
+        #creditCardFields.show { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+        /* ── RIGHT: ORDER SUMMARY ── */
+        .summary-panel { background: var(--navy-card); border: 1px solid var(--navy-border); border-radius: 16px; padding: 1.6rem; position: sticky; top: 80px; }
+        .summary-panel h2 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 1.2rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--navy-border); }
+        .summary-lines { display: flex; flex-direction: column; gap: 0.5rem; }
+        .summary-line { display: flex; justify-content: space-between; font-size: 0.82rem; gap: 0.5rem; }
+        .summary-line .sl-name { color: var(--text-muted); flex: 1; }
+        .summary-line .sl-val { color: var(--text-primary); font-weight: 500; white-space: nowrap; }
+        .summary-divider { border: none; border-top: 1px solid var(--navy-border); margin: 1.2rem 0; }
+        .summary-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.4rem; }
+        .summary-total span { font-size: 0.9rem; color: var(--text-muted); font-weight: 600; }
+        .summary-total strong { font-size: 1.5rem; color: var(--gold); font-family: 'Playfair Display', serif; }
+        .empty-order { text-align: center; color: var(--text-muted); font-size: 0.85rem; padding: 1.5rem 0; }
+
+        .btn-place { width: 100%; padding: 0.95rem; background: var(--gold); color: #0a1628; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background 0.2s, transform 0.15s; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+        .btn-place:hover { background: var(--gold-light); transform: translateY(-1px); }
+        .btn-place:disabled { background: var(--navy-border); color: var(--text-muted); cursor: not-allowed; transform: none; }
+        .secure-note { margin-top: 0.8rem; text-align: center; font-size: 0.73rem; color: var(--text-muted); }
+
+        .alert-empty { background: rgba(224,82,82,0.1); border: 1px solid rgba(224,82,82,0.3); border-radius: 10px; padding: 1rem; font-size: 0.85rem; color: #e05252; text-align: center; display: none; margin-bottom: 1rem; }
+
+        @@media (max-width: 900px) { .page-wrapper { grid-template-columns: 1fr; } .summary-panel { position: static; } }
+       @@media (max-width: 500px) { .form-grid, .payment-options, #creditCardFields.show { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="/" class="logo"><span class="logo-icon">📷</span>My<span>Image</span></a>
+        <div class="nav-right">
+            <a asp-controller="Home" asp-action="Products" class="btn-sm">← Back</a>
+            <a asp-controller="Home" asp-action="Logout" class="btn-sm">Logout</a>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+
+        <!-- LEFT: FORM -->
+        <div class="form-panel">
+
+            <!-- Shipping Address -->
+            <div class="form-card">
+                <h2>📦 Shipping Address</h2>
+                <div class="form-grid full">
+                    <div class="field">
+                        <label>Full Address (Street, City, Country)</label>
+                        <textarea id="shippingAddress" placeholder="e.g. House 12, Block B, Gulshan-e-Iqbal, Karachi"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="form-card">
+                <h2>💳 Payment Method</h2>
+                <div class="payment-options">
+                    <label class="payment-opt active" id="opt-card">
+                        <input type="radio" name="paymentMethod" value="CreditCard" checked onchange="togglePayment('CreditCard')" />
+                        <div class="payment-opt-text">
+                            <strong>💳 Credit Card</strong>
+                            <span>Secure online payment</span>
+                        </div>
+                    </label>
+                    <label class="payment-opt" id="opt-branch">
+                        <input type="radio" name="paymentMethod" value="BranchPayment" onchange="togglePayment('BranchPayment')" />
+                        <div class="payment-opt-text">
+                            <strong>🏦 Branch Payment</strong>
+                            <span>Pay at nearest office</span>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Credit Card Fields -->
+                <div id="creditCardFields" class="show">
+                    <div class="field">
+                        <label>Card Number</label>
+                        <input type="text" id="cardNumber" maxlength="19" placeholder="1234 5678 9012 3456" oninput="formatCard(this)" />
+                    </div>
+                    <div class="field">
+                        <label>Cardholder Name</label>
+                        <input type="text" id="cardName" placeholder="John Doe" />
+                    </div>
+                    <div class="field">
+                        <label>Expiry Date</label>
+                        <input type="text" id="cardExpiry" maxlength="5" placeholder="MM/YY" oninput="formatExpiry(this)" />
+                    </div>
+                    <div class="field">
+                        <label>CVV</label>
+                        <input type="password" id="cardCvv" maxlength="3" placeholder="•••" />
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT: ORDER SUMMARY -->
+        <div class="summary-panel">
+            <h2>Order Summary</h2>
+            <div class="alert-empty" id="alertEmpty">Cart khali hai! Pehle photos select karein.</div>
+            <div class="summary-lines" id="summaryLines"></div>
+            <hr class="summary-divider" />
+            <div class="summary-total">
+                <span>Total</span>
+                <strong id="totalPrice">Rs. 0.00</strong>
+            </div>
+            <button class="btn-place" id="placeBtn" onclick="placeOrder()">
+                ✅ Place Order
+            </button>
+            <p class="secure-note">🔒 Card details are encrypted before sending</p>
+        </div>
+    </div>
+
+    <!-- Hidden form — POST to controller -->
+    <form id="orderForm" method="post" action="/Home/PlaceOrder" style="display:none;">
+        <input type="hidden" name="ShippingAddress" id="f_address" />
+        <input type="hidden" name="PaymentMethod" id="f_payment" />
+        <input type="hidden" name="TotalAmount" id="f_total" />
+        <input type="hidden" name="OrderItems" id="f_items" />
+        <input type="hidden" name="CardNumber" id="f_card" />
+    </form>
+
+    <script>
+        // ── Load order from sessionStorage ──
+        const order = JSON.parse(sessionStorage.getItem('pendingOrder') || '[]');
+
+        function renderSummary() {
+            const sl = document.getElementById('summaryLines');
+            if (order.length === 0) {
+                document.getElementById('alertEmpty').style.display = 'block';
+                document.getElementById('placeBtn').disabled = true;
+                sl.innerHTML = '<p class="empty-order">Koi items nahi hain</p>';
+                return;
+            }
+            let total = 0;
+            let html = '';
+            order.forEach(photo => {
+                photo.sizes.forEach(s => {
+                    const cost = s.unitPrice * s.qty;
+                    total += cost;
+                    html += `<div class="summary-line">
+                        <span class="sl-name">${photo.fileName.substring(0,16)}… ${s.size}" ×${s.qty}</span>
+                        <span class="sl-val">Rs. ${cost.toFixed(2)}</span>
+                    </div>`;
+                });
+            });
+            sl.innerHTML = html;
+            document.getElementById('totalPrice').textContent = 'Rs. ' + total.toFixed(2);
+            document.getElementById('f_total').value = total.toFixed(2);
+        }
+
+        renderSummary();
+
+        // ── Payment toggle ──
+        function togglePayment(method) {
+            const ccFields = document.getElementById('creditCardFields');
+            const optCard   = document.getElementById('opt-card');
+            const optBranch = document.getElementById('opt-branch');
+            if (method === 'CreditCard') {
+                ccFields.classList.add('show');
+                optCard.classList.add('active');
+                optBranch.classList.remove('active');
+            } else {
+                ccFields.classList.remove('show');
+                optBranch.classList.add('active');
+                optCard.classList.remove('active');
+            }
+        }
+
+        // ── Card formatting ──
+        function formatCard(el) {
+            el.value = el.value.replace(/\D/g,'').substring(0,16).replace(/(.{4})/g,'$1 ').trim();
+        }
+        function formatExpiry(el) {
+            el.value = el.value.replace(/\D/g,'').substring(0,4).replace(/^(\d{2})(\d)/,'$1/$2');
+        }
+
+        // ── Place Order ──
+        function placeOrder() {
+            const address = document.getElementById('shippingAddress').value.trim();
+            const payment = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+            if (!address) { alert('Shipping address darain!'); return; }
+
+            if (payment === 'CreditCard') {
+                const cardNum = document.getElementById('cardNumber').value.replace(/\s/g,'');
+                const cardName = document.getElementById('cardName').value.trim();
+                const expiry = document.getElementById('cardExpiry').value.trim();
+                const cvv = document.getElementById('cardCvv').value.trim();
+                if (!cardNum || cardNum.length < 13) { alert('Card number sahi darain!'); return; }
+                if (!cardName) { alert('Cardholder name darain!'); return; }
+                if (!expiry) { alert('Expiry date darain!'); return; }
+                if (!cvv || cvv.length < 3) { alert('CVV darain!'); return; }
+                // Simple encrypt: btoa (Base64) — controller pe decrypt hoga
+                document.getElementById('f_card').value = btoa(cardNum + '|' + cardName + '|' + expiry);
+            }
+
+            document.getElementById('f_address').value = address;
+            document.getElementById('f_payment').value = payment;
+            document.getElementById('f_items').value   = JSON.stringify(order);
+
+            document.getElementById('orderForm').submit();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+@model MyImage.Models.User
+@{
+ ViewData["Title"] = "Create User";
+}
+/* Dashboard Layout */
+.dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+    gap: 20px;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: rgba(255,255,255,0.04);
+    border-right: 1px solid rgba(200,170,80,0.2);
+    padding: 25px 15px;
+    border-radius: 15px;
+}
+
+.sidebar h2 {
+    color: #f0e4b0;
+    font-size: 20px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.sidebar a {
+<Style>
+    text-decoration: none;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+        background: rgba(200,170,80,0.15);
+        color: #f0e4b0;
+    }
+
+    /* Content */
+    .dashboard-content {
+        flex: 1;
+    }
+
+    /* Mobile */
+    @@media(max-width:768px) {
+        .dashboard-wrapper {
+            flex-direction: column;
+        }
+
+        .sidebar {
+            width: 100%;
+        }
+    }
+</Style>
+
+
+
+<div class="sidebar">
+
+    <h2>Admin Panel</h2>
+    <a asp-controller="Admin" asp-action="Dashboard">Dashboard</a>
+    <a asp-controller="AdminUsers" asp-action="Index">Users</a>
+    <a asp-controller="AdminOrders" asp-action="Index">Orders</a>
+    <a asp-controller="AdminPayments" asp-action="Index">Payments</a>
+    <a asp-controller="Admin" asp-action="AddPrintSize">Print Sizes</a>
+    <a asp-controller="Admin" asp-action="PrintSize">View Print Sizes</a>
+    <a asp-controller="Admin" asp-action="Logout">Logout</a>
+
+</div>
+
+
+<h2>Create User</h2>
+<form asp-action="Create">
+ <div class="form-group">
+ <label asp-for="FullName"></label>
+ <input asp-for="FullName" class="form-control" />
+ </div>
+ <div class="form-group">
+ <label asp-for="UserName"></label>
+ <input asp-for="UserName" class="form-control" />
+ </div>
+ <div class="form-group">
+ <label asp-for="Email"></label>
+ <input asp-for="Email" class="form-control" />
+ </div>
+ <div class="form-group">
+ <label asp-for="Password"></label>
+ <input asp-for="Password" class="form-control" type="password" />
+ </div>
+ <div class="form-group">
+ <label asp-for="Dob"></label>
+ <input asp-for="Dob" class="form-control" type="date" />
+ </div>
+ <div class="form-group">
+ <label asp-for="Gender"></label>
+ <input asp-for="Gender" class="form-control" />
+ </div>
+ <div class="form-group">
+ <label asp-for="PhoneNo"></label>
+ <input asp-for="PhoneNo" class="form-control" />
+ </div>
+ <div class="form-group">
+ <label asp-for="Address"></label>
+ <input asp-for="Address" class="form-control" />
+ </div>
+ <button type="submit" class="btn btn-primary">Create</button>
+ <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</form>

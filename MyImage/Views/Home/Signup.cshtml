@@ -1,0 +1,558 @@
+﻿@model MyImage.Models.User
+@{
+    ViewData["Title"] = "Signup";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MyImage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0d1b2a 0%, #1a2e45 60%, #0d1b2a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .signup-wrapper {
+            width: 100%;
+            max-width: 480px;
+            animation: slideUp 0.6s cubic-bezier(.22, 1, .36, 1) both;
+        }
+
+        @@keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .signup-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(200, 170, 80, 0.25);
+            border-radius: 18px;
+            padding: 2.5rem 2rem;
+        }
+
+        /* Header */
+        .signup-logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .icon-circle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(200, 170, 80, 0.12);
+            border: 1.5px solid rgba(200, 170, 80, 0.45);
+            margin-bottom: 0.8rem;
+            animation: pulse 2.5s ease-in-out infinite;
+        }
+
+        @@keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(200, 170, 80, 0.25);
+            }
+
+            50% {
+                box-shadow: 0 0 0 10px rgba(200, 170, 80, 0);
+            }
+        }
+
+        .icon-circle svg {
+            width: 28px;
+            height: 28px;
+            stroke: #c8aa50;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .signup-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #f0e4b0;
+            letter-spacing: 0.3px;
+        }
+
+        .signup-subtitle {
+            font-size: 13px;
+            color: rgba(200, 170, 80, 0.55);
+            margin-top: 4px;
+        }
+
+        /* Two-column grid for wider fields */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 1rem;
+        }
+
+            .form-grid .form-group {
+                grid-column: span 1;
+            }
+
+            .form-grid .full-width {
+                grid-column: span 2;
+            }
+
+        .form-group {
+            margin-bottom: 1.1rem;
+        }
+
+        .control-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 500;
+            color: rgba(200, 170, 80, 0.75);
+            margin-bottom: 6px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            stroke: rgba(200, 170, 80, 0.4);
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            pointer-events: none;
+            transition: stroke 0.25s;
+        }
+
+        .form-control {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(200, 170, 80, 0.2);
+            border-radius: 10px;
+            padding: 11px 12px 11px 40px;
+            font-size: 14px;
+            color: #f0e4b0;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: border-color 0.25s, background 0.25s;
+        }
+
+            .form-control::placeholder {
+                color: rgba(200, 170, 80, 0.3);
+            }
+
+            .form-control:focus {
+                border-color: rgba(200, 170, 80, 0.65);
+                background: rgba(255, 255, 255, 0.09);
+            }
+
+                .form-control:focus ~ .input-icon {
+                    stroke: #c8aa50;
+                }
+
+        /* Date input */
+        input[type="date"].form-control {
+            color-scheme: dark;
+            padding-left: 40px;
+        }
+
+            input[type="date"].form-control::-webkit-calendar-picker-indicator {
+                filter: invert(0.7) sepia(1) saturate(2) hue-rotate(5deg);
+                cursor: pointer;
+                opacity: 0.6;
+            }
+
+        /* Gender radio */
+        .gender-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+            .radio-option input[type="radio"] {
+                appearance: none;
+                width: 18px;
+                height: 18px;
+                border: 1.5px solid rgba(200, 170, 80, 0.35);
+                border-radius: 50%;
+                background: rgba(255,255,255,0.05);
+                cursor: pointer;
+                position: relative;
+                flex-shrink: 0;
+                transition: border-color 0.2s;
+            }
+
+                .radio-option input[type="radio"]:checked {
+                    border-color: #c8aa50;
+                    background: rgba(200, 170, 80, 0.12);
+                }
+
+                    .radio-option input[type="radio"]:checked::after {
+                        content: '';
+                        position: absolute;
+                        width: 8px;
+                        height: 8px;
+                        border-radius: 50%;
+                        background: #c8aa50;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                    }
+
+            .radio-option label {
+                font-size: 13px;
+                color: rgba(200, 170, 80, 0.7);
+                cursor: pointer;
+                user-select: none;
+            }
+
+        /* Password toggle */
+        .pwd-toggle {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+            .pwd-toggle svg {
+                width: 16px;
+                height: 16px;
+                stroke: rgba(200, 170, 80, 0.35);
+                fill: none;
+                stroke-width: 1.8;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+                transition: stroke 0.2s;
+            }
+
+            .pwd-toggle:hover svg {
+                stroke: #c8aa50;
+            }
+
+        /* Validation */
+        .validation-summary-errors {
+            background: rgba(240, 100, 100, 0.1);
+            border: 1px solid rgba(240, 100, 100, 0.3);
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-bottom: 1.2rem;
+            font-size: 13px;
+            color: #f08080;
+        }
+
+        .text-danger {
+            display: block;
+            font-size: 11px;
+            color: #f08080;
+            margin-top: 4px;
+        }
+
+        /* Submit */
+        .btn-primary {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #c8aa50 0%, #a8880a 100%);
+            color: #0d1b2a;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            letter-spacing: 0.3px;
+            transition: transform 0.15s, opacity 0.2s, box-shadow 0.2s;
+            margin-top: 0.6rem;
+        }
+
+            .btn-primary:hover {
+                opacity: 0.9;
+                transform: translateY(-1px);
+                box-shadow: 0 6px 22px rgba(200, 170, 80, 0.28);
+            }
+
+            .btn-primary:active {
+                transform: scale(0.98);
+                opacity: 1;
+            }
+
+        /* Divider & back link */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 1.3rem 0 1rem;
+        }
+
+            .divider::before, .divider::after {
+                content: '';
+                flex: 1;
+                height: 1px;
+                background: rgba(200, 170, 80, 0.15);
+            }
+
+            .divider span {
+                font-size: 11px;
+                color: rgba(200, 170, 80, 0.35);
+            }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            font-size: 13px;
+            color: rgba(200, 170, 80, 0.5);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+            .back-link:hover {
+                color: #c8aa50;
+            }
+
+        .login-link {
+            display: block;
+            text-align: center;
+            font-size: 13px;
+            color: rgba(200, 170, 80, 0.45);
+            margin-top: 0.8rem;
+        }
+
+            .login-link a {
+                color: #c8aa50;
+                text-decoration: none;
+                font-weight: 500;
+            }
+
+                .login-link a:hover {
+                    color: #f0d870;
+                }
+
+        @@media (max-width: 480px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+                .form-grid .full-width {
+                    grid-column: span 1;
+                }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="signup-wrapper">
+        <div class="signup-card">
+
+            <!-- Header -->
+            <div class="signup-logo">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <line x1="19" y1="8" x2="19" y2="14" />
+                        <line x1="22" y1="11" x2="16" y2="11" />
+                    </svg>
+                </div>
+                <p class="signup-title">Create Account</p>
+                <p class="signup-subtitle">Join MyImage today</p>
+            </div>
+
+            <!-- Form -->
+            <form asp-action="Signup" method="post">
+                <div asp-validation-summary="ModelOnly" class="validation-summary-errors text-danger"></div>
+
+                <div class="form-grid">
+
+                    <!-- Full Name -->
+                    <div class="form-group full-width">
+                        <label asp-for="FullName" class="control-label"></label>
+                        <div class="input-wrapper">
+                            <input asp-for="FullName" class="form-control" placeholder="John Doe" />
+                            <svg class="input-icon" viewBox="0 0 24 24">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
+                        </div>
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+
+                    <!-- Username -->
+                    <div class="form-group">
+                        <label asp-for="UserName" class="control-label"></label>
+                        <div class="input-wrapper">
+                            <input asp-for="UserName" class="form-control" placeholder="johndoe" />
+                            <svg class="input-icon" viewBox="0 0 24 24">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
+                        </div>
+                        <span asp-validation-for="UserName" class="text-danger"></span>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="form-group">
+                        <label asp-for="PhoneNo" class="control-label"></label>
+                        <div class="input-wrapper">
+                            <input asp-for="PhoneNo" class="form-control" placeholder="+92 300 0000000" />
+                            <svg class="input-icon" viewBox="0 0 24 24">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                            </svg>
+                        </div>
+                        <span asp-validation-for="PhoneNo" class="text-danger"></span>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group full-width">
+                        <label asp-for="Email" class="control-label"></label>
+                        <div class="input-wrapper">
+                            <input asp-for="Email" class="form-control" placeholder="you@example.com" autocomplete="email" />
+                            <svg class="input-icon" viewBox="0 0 24 24">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <polyline points="22,6 12,13 2,6" />
+                            </svg>
+                        </div>
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group full-width">
+                        <label asp-for="Password" class="control-label"></label>
+                        <div class="input-wrapper">
+                            <input asp-for="Password" id="PasswordField" class="form-control"
+                                   placeholder="••••••••" autocomplete="new-password" />
+                            <svg class="input-icon" viewBox="0 0 24 24">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                            </svg>
+                            <button type="button" class="pwd-toggle" onclick="togglePassword()" aria-label="Toggle password">
+                                <svg id="eye-icon" viewBox="0 0 24 24">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <!-- Date of Birth -->
+                    <div class="form-group">
+                        <label asp-for="Dob" class="control-label"></label>
+                        <div class="input-wrapper">
+                            <input type="date" asp-for="Dob" class="form-control" />
+                            <svg class="input-icon" viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                <line x1="16" y1="2" x2="16" y2="6" />
+                                <line x1="8" y1="2" x2="8" y2="6" />
+                                <line x1="3" y1="10" x2="21" y2="10" />
+                            </svg>
+                        </div>
+                        <span asp-validation-for="Dob" class="text-danger"></span>
+                    </div>
+
+                    <!-- Gender -->
+                    <div class="form-group">
+                        <label class="control-label">Gender</label>
+                        <div class="gender-group">
+                            <div class="radio-option">
+                                <input type="radio" asp-for="Gender" value="Male" id="GenderMale" />
+                                <label for="GenderMale">Male</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" asp-for="Gender" value="Female" id="GenderFemale" />
+                                <label for="GenderFemale">Female</label>
+                            </div>
+                        </div>
+                        <span asp-validation-for="Gender" class="text-danger"></span>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="form-group full-width">
+                        <label asp-for="Address" class="control-label"></label>
+                        <div class="input-wrapper">
+                            <input asp-for="Address" class="form-control" placeholder="Street, City, Country" />
+                            <svg class="input-icon" viewBox="0 0 24 24">
+                                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
+                        </div>
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <!-- Submit -->
+                <div class="form-group">
+                    <input type="submit" value="Create Account" class="btn-primary" />
+                </div>
+            </form>
+
+            <div class="divider"><span>already have an account?</span></div>
+            <p class="login-link"><a asp-action="Login">Login Here</a></p>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+        function togglePassword() {
+            var field = document.getElementById('PasswordField');
+            var eyeIcon = document.getElementById('eye-icon');
+            if (field.type === 'password') {
+                field.type = 'text';
+                eyeIcon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+            } else {
+                field.type = 'password';
+                eyeIcon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,401 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@{
+    ViewData["Title"] = "Order Confirmed – MyImage";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Confirmed – MyImage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy-deep: #0a1628;
+            --navy-mid: #0f1f3d;
+            --navy-card: #132040;
+            --navy-border: #1e3058;
+            --gold: #c9a227;
+            --gold-light: #e2bc4e;
+            --gold-dim: rgba(201,162,39,0.13);
+            --gold-border: rgba(201,162,39,0.35);
+            --text-primary: #e8ecf4;
+            --text-muted: #7a91b8;
+            --success: #3dbf7f;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--navy-deep);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* NAV */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 3%;
+            background: rgba(10,22,40,0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--navy-border);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+            .logo span {
+                color: var(--gold);
+            }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--gold-dim);
+            border: 1.5px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .btn-sm {
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--navy-border);
+        }
+
+            .btn-sm:hover {
+                border-color: var(--gold);
+                color: var(--gold);
+            }
+
+        /* MAIN */
+        .main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 2%;
+        }
+
+        .confirm-card {
+            background: var(--navy-card);
+            border: 1px solid var(--navy-border);
+            border-radius: 20px;
+            padding: 3rem 2.5rem;
+            max-width: 520px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .confirm-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 4px;
+                background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            }
+
+        /* Success icon */
+        .success-ring {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: rgba(61,191,127,0.1);
+            border: 2px solid var(--success);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.8rem;
+            font-size: 2.5rem;
+            animation: popIn 0.5s cubic-bezier(.22,1,.36,1);
+        }
+
+        @@keyframes popIn {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.6rem;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        /* Order ID box */
+        .order-id-box {
+            background: var(--navy-mid);
+            border: 1px solid var(--gold-border);
+            border-radius: 12px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+            .order-id-box .label {
+                font-size: 0.78rem;
+                color: var(--text-muted);
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+            }
+
+            .order-id-box .value {
+                font-family: 'Playfair Display', serif;
+                font-size: 1.6rem;
+                font-weight: 700;
+                color: var(--gold);
+            }
+
+        /* Info steps */
+        .what-next {
+            background: var(--navy-mid);
+            border: 1px solid var(--navy-border);
+            border-radius: 12px;
+            padding: 1.3rem 1.5rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+            .what-next h3 {
+                font-size: 0.82rem;
+                font-weight: 700;
+                color: var(--text-muted);
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                margin-bottom: 1rem;
+            }
+
+        .next-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+            .next-step:last-child {
+                margin-bottom: 0;
+            }
+
+        .step-ico {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--gold-dim);
+            border: 1px solid var(--gold-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .step-text strong {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            margin-bottom: 0.1rem;
+        }
+
+        .step-text span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--gold);
+            color: #0a1628;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+            .btn-primary:hover {
+                background: var(--gold-light);
+                transform: translateY(-1px);
+            }
+
+        .btn-outline {
+            width: 100%;
+            padding: 0.9rem;
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--navy-border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+            .btn-outline:hover {
+                border-color: var(--gold);
+                color: var(--gold);
+            }
+
+        @@media (max-width: 500px) {
+            .confirm-card {
+                padding: 2rem 1.3rem;
+            }
+
+            .order-id-box {
+                flex-direction: column;
+                gap: 0.4rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="/" class="logo">
+            <span class="logo-icon">📷</span>
+            My<span>Image</span>
+        </a>
+        <a asp-controller="Home" asp-action="Logout" class="btn-sm">Logout</a>
+    </nav>
+
+    <div class="main">
+        <div class="confirm-card">
+
+            <!-- Success Icon -->
+            <div class="success-ring">✅</div>
+
+            <h1>Order Confirmed!</h1>
+            <p class="subtitle">
+                Aapka order successfully place ho gaya hai.<br />
+                Hamari team jald hi process karegi.
+            </p>
+
+            <!-- Order ID -->
+            <div class="order-id-box">
+                <div>
+                    <div class="label">Order Number</div>
+                    <div class="value">#@ViewBag.OrderId</div>
+                </div>
+                <div style="font-size:1.8rem;">🧾</div>
+            </div>
+
+            <!-- What happens next -->
+            <div class="what-next">
+                <h3>Aage kya hoga?</h3>
+                <div class="next-step">
+                    <div class="step-ico">👨‍💼</div>
+                    <div class="step-text">
+                        <strong>Admin review karega</strong>
+                        <span>Aapka order admin dashboard pe "Pending" dikhe ga</span>
+                    </div>
+                </div>
+                <div class="next-step">
+                    <div class="step-ico">🖨️</div>
+                    <div class="step-text">
+                        <strong>Photos print hongi</strong>
+                        <span>Admin order approve karne ke baad printing shuru hogi</span>
+                    </div>
+                </div>
+                <div class="next-step">
+                    <div class="step-ico">🚚</div>
+                    <div class="step-text">
+                        <strong>Delivery aapke address pe</strong>
+                        <span>Prints aapke diye hue address pe ship ki jayengi</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="btn-group">
+                <a asp-controller="Home" asp-action="Products" class="btn-primary">
+                    📷 Naya Order Karo
+                </a>
+                <a asp-controller="Home" asp-action="Index" class="btn-outline">
+                    🏠 Home Page
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // sessionStorage clear karo — order complete ho gaya
+        sessionStorage.removeItem('pendingOrder');
+    </script>
+
+</body>
+</html>

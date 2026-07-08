@@ -1,0 +1,149 @@
+﻿@model IEnumerable<MyImage.Models.PrintSize>
+@{
+    ViewData["Title"] = "Print Sizes";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Print Sizes - MyImage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+    <style>
+        html,body { height:100%; margin:0; }
+        body { font-family: 'Inter', sans-serif; background: #12172b; color:#e8e8e8; }
+
+        /* NAV (copied style from Home Index) */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100; 
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 1.1rem 5%;
+            background: rgba(10,22,40,0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+        .logo { display:flex; align-items:center; gap:.55rem; font-family:'Playfair Display',serif; font-size:1.25rem; font-weight:800; color:#fff; text-decoration:none; }
+        .logo span { color:#c9a84c; }
+        .nav-links { display:flex; gap:1rem; list-style:none; margin:0; padding:0; align-items:center; }
+        .nav-links a { color: rgba(255,255,255,0.78); text-decoration:none; padding:6px 10px; border-radius:8px; transition: color .15s, background .15s; }
+        .nav-links a:hover { color:#c9a84c; background: rgba(201,168,76,0.05); }
+        .nav-cta { background:#c9a84c; color:#0a1628; padding:6px 12px; border-radius:8px; font-weight:700; }
+
+        /* page container */
+        .container-wrap { max-width:1100px; margin:110px auto 60px; padding:0 18px; }
+
+        .label { color:#c9a84c; font-weight:700; font-size:.78rem; letter-spacing:.18em; text-transform:uppercase; margin-bottom:8px; }
+        .title { font-family:'Playfair Display', serif; color:#fff; font-size:2.2rem; font-weight:800; margin-bottom:10px; }
+        .sub { color:#bfc6d5; font-size:0.98rem; margin-bottom:24px; max-width:720px; }
+
+        /* cards */
+        .cards { display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start; }
+        .card {
+            background:#1e2540;
+            border:1px solid rgba(255,255,255,0.12);
+            border-radius:12px;
+            padding:24px 20px;
+            min-width:150px;
+            max-width:220px;
+            text-align:center;
+            margin:10px;
+            transition: transform .18s ease;
+            flex:1 1 180px;
+            box-sizing:border-box;
+        }
+        .card:hover { transform: translateY(-4px); }
+
+        .card .size { color:#c9a84c; font-size:1.4rem; font-weight:800; margin-bottom:8px; font-family:'Playfair Display', serif; }
+        .card .category { color:#ffffff; font-size:0.92rem; font-weight:400; margin-bottom:6px; }
+        .card .tag { color:#ffffff; font-size:1.02rem; font-weight:700; }
+
+        footer {
+            border-top:1px solid rgba(255,255,255,0.03);
+            padding:20px 5%;
+            margin-top:40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:8px;
+            color:rgba(255,255,255,0.75);
+            background:transparent;
+        }
+
+        @@media (max-width:700px) {
+            .container-wrap { margin:140px 12px 60px; }
+            .cards { justify-content:center; }
+            .card { max-width:95vw; }
+            nav { padding:12px 4%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <a href="/" class="logo">
+            <span class="logo-icon">📷</span>
+            My<span>Image</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/" aria-label="Home">Home</a></li>
+            <li><a asp-controller="Home" asp-action="PrintSizes" aria-current="page">Print Sizes</a></li>
+            <li><a asp-controller="Home" asp-action="Products">Products</a></li>
+            <li><a asp-controller="Home" asp-action="Login">Login</a></li>
+            <li><a asp-controller="Home" asp-action="Signup" class="nav-cta">Get Started</a></li>
+        </ul>
+    </nav>
+
+    <main class="container-wrap" role="main">
+        <div class="label">PRINT SIZES</div>
+        <h1 class="title">Pick the perfect size for every photo</h1>
+        <p class="sub">Prices are set by our admin team and updated regularly to stay competitive.</p>
+
+        <section class="cards" aria-live="polite">
+            @* Data comes from database PrintSizes table *@
+            @foreach (var s in Model)
+            {
+                <article class="card" role="article" aria-label="@s.SizeName">
+                    <div class="size">@s.SizeName</div>
+
+                    @* Model currently contains SizeName and Price (admin CRUD uses Price). Show Category/Tag if present; otherwise show Price. *@
+                    @{
+                        var type = s.GetType();
+                        var propCategory = type.GetProperty("Category");
+                        var propTag = type.GetProperty("Tag");
+                    }
+
+                    @if (propCategory != null)
+                    {
+                        <div class="category">@propCategory.GetValue(s)?.ToString()</div>
+                    }
+
+                    @if (propTag != null)
+                    {
+                        <div class="tag">@propTag.GetValue(s)?.ToString()</div>
+                    }
+                    else
+                    {
+                        <div class="tag">@String.Format(System.Globalization.CultureInfo.CurrentCulture, "Rs. {0:N2}", s.Price)</div>
+                    }
+                </article>
+            }
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">My<span>Image</span></div>
+        <div>© @DateTime.Now.Year MyImage. All rights reserved.</div>
+        <div class="footer-links">
+            <a asp-controller="Home" asp-action="Privacy">Privacy Policy</a>
+            <a asp-controller="Home" asp-action="Contact">Contact</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

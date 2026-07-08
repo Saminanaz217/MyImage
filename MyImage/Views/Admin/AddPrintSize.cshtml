@@ -1,0 +1,546 @@
+﻿@model MyImage.Models.PrintSize
+@{
+    ViewData["Title"] = "Add Print Size";
+}
+<div>
+<style>
+    /* Dashboard Layout */
+    .dashboard-wrapper {
+        display: flex;
+        min-height: 100vh;
+        gap: 20px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: 250px;
+        background: rgba(255,255,255,0.04);
+        border-right: 1px solid rgba(200,170,80,0.2);
+        padding: 25px 15px;
+        border-radius: 15px;
+    }
+
+        .sidebar h2 {
+            color: #f0e4b0;
+            font-size: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #c4b070;
+            text-decoration: none;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+            .sidebar a:hover {
+                background: rgba(200,170,80,0.15);
+                color: #f0e4b0;
+            }
+
+    /* Content */
+    .dashboard-content {
+        flex: 1;
+    }
+
+    /* Mobile */
+    @@media(max-width:768px) {
+        .dashboard-wrapper
+
+    {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    }
+    /* ── Page header ── */
+    .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .page-header-left {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .page-icon {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, rgba(200,170,80,0.18), rgba(200,170,80,0.06));
+        border: 1.5px solid rgba(200,170,80,0.35);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+        .page-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+    .page-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin: 0;
+        line-height: 1.2;
+    }
+
+    .page-subtitle {
+        font-size: 0.8rem;
+        color: rgba(255,255,255,0.4);
+        margin: 0;
+        margin-top: 2px;
+    }
+
+    /* ── Form card ── */
+    .form-card {
+        background: linear-gradient(145deg, #1a2e45, #142338);
+        border: 1px solid rgba(200,170,80,0.18);
+        border-radius: 16px;
+        padding: 2.2rem 2rem;
+        max-width: 560px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+        animation: fadeUp 0.45s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    @@keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ── Section label inside card ── */
+    .section-label {
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(200,170,80,0.7);
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid rgba(200,170,80,0.12);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+        .section-label::before {
+            content: '';
+            width: 3px;
+            height: 14px;
+            background: linear-gradient(180deg, #c8aa50, #a8880a);
+            border-radius: 2px;
+            display: inline-block;
+        }
+
+    /* ── Form labels ── */
+    .form-label {
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgba(200,170,80,0.85);
+        margin-bottom: 0.4rem;
+        display: block;
+    }
+
+    /* ── Input wrapper ── */
+    .input-wrapper {
+        position: relative;
+    }
+
+    .input-icon {
+        position: absolute;
+        left: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: rgba(200,170,80,0.5);
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+    }
+
+        .input-icon svg {
+            width: 16px;
+            height: 16px;
+        }
+
+    /* ── Inputs ── */
+    .form-control {
+        background: rgba(255,255,255,0.05) !important;
+        border: 1px solid rgba(200,170,80,0.2) !important;
+        border-radius: 10px !important;
+        color: #ffffff !important;
+        padding: 0.7rem 1rem 0.7rem 2.6rem !important;
+        font-size: 0.92rem !important;
+        transition: border-color 0.2s, box-shadow 0.2s, background 0.2s !important;
+        width: 100%;
+    }
+
+        .form-control::placeholder {
+            color: rgba(255,255,255,0.22) !important;
+        }
+
+        .form-control:focus {
+            background: rgba(255,255,255,0.08) !important;
+            border-color: rgba(200,170,80,0.6) !important;
+            box-shadow: 0 0 0 3px rgba(200,170,80,0.14) !important;
+            outline: none !important;
+        }
+
+        .form-control.input-validation-error {
+            border-color: rgba(220,53,69,0.55) !important;
+            box-shadow: 0 0 0 3px rgba(220,53,69,0.1) !important;
+        }
+
+    /* Price prefix symbol */
+    .input-prefix-wrapper {
+        position: relative;
+    }
+
+    .input-prefix {
+        position: absolute;
+        left: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: rgba(200,170,80,0.6);
+        font-size: 0.95rem;
+        font-weight: 600;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .input-prefix-wrapper .form-control {
+        padding-left: 2rem !important;
+    }
+
+    /* ── Validation ── */
+    .validation-summary-errors {
+        background: rgba(220,53,69,0.1);
+        border: 1px solid rgba(220,53,69,0.3);
+        border-radius: 8px;
+        padding: 0.7rem 1rem;
+        margin-bottom: 1.25rem;
+        font-size: 0.83rem;
+        color: #ff8a95;
+    }
+
+        .validation-summary-errors ul {
+            margin: 0;
+            padding-left: 1.1rem;
+        }
+
+    .validation-summary-valid {
+        display: none;
+    }
+
+    .field-validation-error {
+        font-size: 0.77rem;
+        color: #ff8a95;
+        margin-top: 0.3rem;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+        .field-validation-error::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            background: #ff8a95;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+    .field-validation-valid {
+        display: none;
+    }
+
+    /* ── Helper text ── */
+    .field-hint {
+        font-size: 0.75rem;
+        color: rgba(255,255,255,0.3);
+        margin-top: 0.3rem;
+    }
+
+    /* ── Form row spacing ── */
+    .form-row-group {
+        margin-bottom: 1.4rem;
+    }
+
+    /* ── Buttons ── */
+    .btn-row {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        margin-top: 1.8rem;
+        padding-top: 1.4rem;
+        border-top: 1px solid rgba(200,170,80,0.1);
+    }
+
+    .btn-submit {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.7rem 1.6rem;
+        background: linear-gradient(135deg, #c8aa50, #a8880a);
+        border: none;
+        border-radius: 10px;
+        color: #0d1b2a;
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        cursor: pointer;
+        transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+        box-shadow: 0 4px 14px rgba(200,170,80,0.28);
+        text-decoration: none;
+    }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(200,170,80,0.4);
+            color: #0d1b2a;
+        }
+
+        .btn-submit svg {
+            width: 16px;
+            height: 16px;
+        }
+
+    .btn-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.7rem 1.3rem;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 10px;
+        color: rgba(255,255,255,0.6);
+        font-size: 0.88rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+        .btn-back:hover {
+            background: rgba(255,255,255,0.09);
+            border-color: rgba(200,170,80,0.3);
+            color: #c8aa50;
+        }
+
+        .btn-back svg {
+            width: 15px;
+            height: 15px;
+        }
+
+    /* ── Preview badge ── */
+    .preview-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        background: rgba(200,170,80,0.1);
+        border: 1px solid rgba(200,170,80,0.25);
+        border-radius: 8px;
+        padding: 0.35rem 0.75rem;
+        font-size: 0.78rem;
+        color: rgba(200,170,80,0.8);
+        margin-top: 1.2rem;
+    }
+
+        .preview-badge svg {
+            width: 13px;
+            height: 13px;
+        }
+    /* Dashboard Layout */
+    .dashboard-wrapper {
+        display: flex;
+        min-height: 100vh;
+        gap: 20px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: 250px;
+        background: rgba(255,255,255,0.04);
+        border-right: 1px solid rgba(200,170,80,0.2);
+        padding: 25px 15px;
+        border-radius: 15px;
+    }
+
+        .sidebar h2 {
+            color: #f0e4b0;
+            font-size: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #c4b070;
+            text-decoration: none;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+            .sidebar a:hover {
+                background: rgba(200,170,80,0.15);
+                color: #f0e4b0;
+            }
+
+    /* Content */
+    .dashboard-content {
+        flex: 1;
+    }
+
+    /* Mobile */
+    @@media(max-width:768px) {
+        .dashboard-wrapper
+
+    {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    }
+</style>
+</div>
+<!-- Sidebar -->
+
+<div class="dashboard-wrapper">
+<div class="sidebar">
+
+    <h2>Admin Panel</h2>
+    <a asp-controller="Admin" asp-action="Dashboard">Dashboard</a>
+    <a asp-controller="AdminUsers" asp-action="Index">Users</a>
+    <a asp-controller="AdminOrders" asp-action="Index">Orders</a>
+    <a asp-controller="AdminPayments" asp-action="Index">Payments</a>
+    <a asp-controller="Admin" asp-action="AddPrintSize">Print Sizes</a>
+    <a asp-controller="Admin" asp-action="PrintSize">View Print Sizes</a>
+    <a asp-controller="Admin" asp-action="Logout">Logout</a>
+
+</div>
+
+<div>
+<!-- Page header -->
+<div class="page-header">
+    <div class="page-header-left">
+        <div class="page-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#c8aa50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <path d="M14 17.5h7M17.5 14v7" />
+            </svg>
+        </div>
+        <div>
+            <h1 class="page-title">Add Print Size</h1>
+            <p class="page-subtitle">Define a new size option for photo prints</p>
+        </div>
+    </div>
+</div>
+
+<!-- Form card -->
+<div class="form-card">
+
+    <div class="section-label">Print Size Details</div>
+
+    <form asp-action="AddPrintSize" method="post" novalidate>
+
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+        <!-- Size Name -->
+        <div class="form-row-group">
+            <label asp-for="SizeName" class="form-label">Size Name</label>
+            <div class="input-wrapper">
+                <span class="input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                    </svg>
+                </span>
+                <input asp-for="SizeName"
+                       class="form-control"
+                       placeholder='e.g. 4×6, 5×7, 8×10, 12×18' />
+            </div>
+            <span asp-validation-for="SizeName" class="field-validation-error"></span>
+            <div class="field-hint">Use a clear label customers will recognise (e.g. "4×6 inches").</div>
+        </div>
+
+        <!-- Price -->
+        <div class="form-row-group">
+            <label asp-for="Price" class="form-label">Price</label>
+            <div class="input-prefix-wrapper">
+                <span class="input-prefix">Rs.</span>
+                <input asp-for="Price"
+                       class="form-control"
+                       type="number"
+                       min="0"
+                       step="0.01"
+                       placeholder="0.00" />
+            </div>
+            <span asp-validation-for="Price" class="field-validation-error"></span>
+            <div class="field-hint">Enter the retail price in Pakistani Rupees.</div>
+        </div>
+
+        <!-- Preview hint -->
+        <div class="preview-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            This size will appear immediately in the Print Sizes list and customer order form.
+        </div>
+
+        <!-- Action buttons -->
+        <div class="btn-row">
+            <button type="submit" class="btn-submit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                </svg>
+                Save Print Size
+            </button>
+        @*     <a asp-action="Index" class="btn-back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5M12 5l-7 7 7 7" />
+                </svg>
+                Back to List
+            </a> *@
+        </div>
+
+    </form>
+</div>
+</div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

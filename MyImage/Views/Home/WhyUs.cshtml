@@ -1,0 +1,500 @@
+@{
+    ViewData["Title"] = "Why MyImage - Professional Photo Printing Service";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Why MyImage – Why Choose Us?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --navy-deep:   #0a1628;
+            --navy-mid:    #0f1f3d;
+            --navy-card:   #132040;
+            --navy-border: #1e3058;
+            --gold:        #c9a227;
+            --gold-light:  #e2bc4e;
+            --gold-dim:    rgba(201,162,39,0.15);
+            --text-primary:#e8ecf4;
+            --text-muted:  #7a91b8;
+            --white:       #ffffff;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+            background: var(--navy-deep);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ?? NAV ?? */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 1.1rem 5%;
+            background: rgba(10,22,40,0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--navy-border);
+        }
+        .logo {
+            display: flex; align-items: center; gap: 0.55rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem; font-weight: 800;
+            color: var(--white); text-decoration: none;
+        }
+        .logo span { color: var(--gold); }
+        .logo-icon {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: var(--gold-dim);
+            border: 1.5px solid var(--gold);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem;
+        }
+        .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+        .nav-links a {
+            color: var(--text-muted); text-decoration: none;
+            font-size: 0.9rem; font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-cta {
+            background: var(--gold); color: #0a1628 !important;
+            padding: 0.5rem 1.3rem; border-radius: 8px;
+            font-weight: 700 !important; transition: background 0.2s !important;
+        }
+        .nav-cta:hover { background: var(--gold-light) !important; }
+
+        /* ?? PAGE HEADER ?? */
+        .page-header {
+            min-height: 60vh;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center;
+            padding: 7rem 5% 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-header::before {
+            content: '';
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse 70% 60% at 50% 30%, rgba(201,162,39,0.07) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(15,31,61,0.9) 0%, transparent 60%);
+        }
+        .page-eyebrow {
+            font-size: 0.78rem; font-weight: 600; letter-spacing: 0.2em;
+            color: var(--gold); text-transform: uppercase;
+            margin-bottom: 1.2rem; position: relative;
+        }
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800; line-height: 1.1;
+            color: var(--white);
+            position: relative;
+            max-width: 700px;
+        }
+        .page-header h1 em {
+            font-style: normal;
+            color: var(--gold);
+        }
+        .page-sub {
+            margin: 1.6rem auto 0;
+            max-width: 550px;
+            color: var(--text-muted);
+            font-size: 1.1rem; line-height: 1.7;
+            position: relative;
+        }
+
+        /* ?? SECTION ?? */
+        section { padding: 5rem 5%; }
+        .section-label {
+            font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em;
+            color: var(--gold); text-transform: uppercase; margin-bottom: 0.8rem;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700; color: var(--white);
+            max-width: 650px;
+        }
+        .section-sub { color: var(--text-muted); margin-top: 0.8rem; line-height: 1.7; max-width: 550px; }
+
+        /* ?? FEATURES GRID (3 COLUMNS) ?? */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem; margin-top: 3.5rem;
+        }
+        .feature-card {
+            background: var(--navy-card);       
+            border: 1px solid var(--navy-border);
+            border-radius: 16px; padding: 2.2rem;
+            position: relative; overflow: hidden;
+            transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+        }
+        .feature-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 12px 40px rgba(201,162,39,0.15);
+            transform: translateY(-6px);
+        }
+        .feature-ico {
+            width: 52px; height: 52px; border-radius: 12px;
+            background: var(--gold-dim); border: 1px solid rgba(201,162,39,0.3);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem; margin-bottom: 1.2rem;
+        }
+        .feature-card h3 { font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: 0.8rem; }
+        .feature-card p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; }
+
+        /* ?? STATS SECTION ?? */
+        .stats-section {
+            background: linear-gradient(135deg, var(--navy-mid) 0%, #0d2040 100%);
+            border-top: 1px solid var(--navy-border);
+            border-bottom: 1px solid var(--navy-border);
+            position: relative; overflow: hidden;
+        }
+        .stats-section::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(201,162,39,0.07) 0%, transparent 70%);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem; margin-top: 3rem;
+        }
+        .stat-box {
+            text-align: center; position: relative;
+        }
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem; font-weight: 800;
+            color: var(--gold); line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        .stat-label { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; }
+
+        /* ?? QUALITY SECTION ?? */
+        .quality-section {
+            background: var(--navy-deep);
+        }
+        .quality-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem; align-items: center;
+            margin-top: 3.5rem;
+        }
+        .quality-content h3 {
+            font-size: 1.5rem; font-weight: 700;
+            color: var(--white); margin-bottom: 1.2rem;
+        }
+        .quality-content ul {
+            list-style: none; margin: 0; padding: 0;
+        }
+        .quality-content li {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            padding-left: 2rem;
+            position: relative;
+            line-height: 1.6;
+        }
+        .quality-content li::before {
+            content: '?';
+            position: absolute; left: 0;
+            color: var(--gold); font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .quality-visual {
+            width: 100%; height: 350px;
+            background: linear-gradient(135deg, var(--navy-mid) 0%, var(--navy-border) 100%);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 5rem; opacity: 0.3;
+            border: 1px solid var(--navy-border);
+        }
+
+        /* ?? TESTIMONIAL SECTION ?? */
+        .testimonial-section {
+            background: var(--navy-mid);
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem; margin-top: 3.5rem;
+        }
+        .testimonial-card {
+            background: var(--navy-card);
+            border: 1px solid var(--navy-border);
+            border-radius: 14px; padding: 2rem;
+            position: relative;
+        }
+        .testimonial-card::before {
+            content: '?????';
+            font-size: 1.1rem; color: var(--gold);
+            margin-bottom: 1rem; display: block;
+        }
+        .testimonial-text {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+        .testimonial-author {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+        .testimonial-role {
+            font-size: 0.8rem;
+            color: var(--gold);
+            margin-top: 0.3rem;
+        }
+
+        /* ?? CTA SECTION ?? */
+        .cta-section {
+            background: linear-gradient(135deg, var(--navy-mid) 0%, #0d2040 100%);
+            border-top: 1px solid var(--navy-border);
+            border-bottom: 1px solid var(--navy-border);
+            text-align: center; padding: 4rem 5%;
+            position: relative; overflow: hidden;
+            margin-top: 3rem;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(201,162,39,0.07) 0%, transparent 70%);
+        }
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.6rem, 3vw, 2.5rem); font-weight: 800;
+            color: var(--white); position: relative;
+        }
+        .cta-section p { color: var(--text-muted); margin: 1rem auto 2rem; max-width: 450px; position: relative; }
+        .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; }
+
+        .btn-primary {
+            background: var(--gold); color: #0a1628;
+            padding: 0.85rem 2.2rem; border-radius: 10px;
+            font-weight: 700; font-size: 1rem;
+            text-decoration: none; border: none; cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+        }
+        .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+        .btn-outline {
+            background: transparent; color: var(--text-primary);
+            padding: 0.85rem 2.2rem; border-radius: 10px;
+            font-weight: 600; font-size: 1rem;
+            text-decoration: none; border: 1.5px solid var(--navy-border);
+            transition: border-color 0.2s, color 0.2s, transform 0.15s;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+        }
+        .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+        /* ?? FOOTER ?? */
+        footer {
+            background: var(--navy-deep);
+            border-top: 1px solid var(--navy-border);
+            padding: 2.5rem 5%;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 1rem;
+        }
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem; font-weight: 800; color: var(--white);
+        }
+        .footer-logo span { color: var(--gold); }
+        footer p { font-size: 0.8rem; color: var(--text-muted); }
+        .footer-links { display: flex; gap: 1.5rem; }
+        .footer-links a { font-size: 0.8rem; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--gold); }
+
+        @@media (max-width: 768px) {
+            nav { padding: 1rem 4%; }
+            .nav-links { display: none; }
+            .quality-grid { grid-template-columns: 1fr; }
+            .quality-visual { height: 250px; }
+            footer { flex-direction: column; text-align: center; }
+            .footer-links { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <a href="/" class="logo">
+            <span class="logo-icon">??</span>
+            My<span>Image</span>
+        </a>
+        <ul class="nav-links">
+            <li><a asp-controller="Home" asp-action="HowItWorks">How It Works</a></li>
+            <li><a asp-controller="Home" asp-action="PrintSizes">Print Sizes</a></li>
+            <li><a asp-controller="Home" asp-action="WhyUs">Why Us</a></li>
+            <li><a asp-controller="Home" asp-action="Login">Login</a></li>
+            <li><a asp-controller="Home" asp-action="Signup" class="nav-cta">Get Started</a></li>
+        </ul>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <p class="page-eyebrow">Why Choose MyImage</p>
+        <h1>We're <em>different</em> because we care</h1>
+        <p class="page-sub">Discover why thousands of customers trust MyImage to preserve their most precious moments with professional quality and exceptional service.</p>
+    </section>
+
+    <!-- CORE FEATURES SECTION -->
+    <section>
+        <div class="section-label">Our Advantages</div>
+        <h2 class="section-title">What Sets Us Apart</h2>
+        <p class="section-sub">From world-class equipment to personalized service, every aspect of MyImage is designed with you in mind.</p>
+
+        <div class="features-grid">
+            <!-- Feature 1 -->
+            <div class="feature-card">
+                <div class="feature-ico">???</div>
+                <h3>Professional Grade Equipment</h3>
+                <p>Our prints are produced using industry-leading color-managed printers with archival-quality inks that last 50+ years without fading.</p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="feature-card">
+                <div class="feature-ico">??</div>
+                <h3>Premium Paper Stock</h3>
+                <p>We use only the finest archival-grade paper from trusted manufacturers. Every print feels premium and stands the test of time.</p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="feature-card">
+                <div class="feature-ico">?</div>
+                <h3>Lightning Fast Turnaround</h3>
+                <p>Order by 2 PM and get your prints shipped within 24 hours. We prioritize speed without compromising on quality.</p>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="feature-card">
+                <div class="feature-ico">??</div>
+                <h3>Color Accuracy Guaranteed</h3>
+                <p>Our color-correction specialists ensure every print matches your vision. RGB to CMYK conversion optimized for perfect results.</p>
+            </div>
+
+            <!-- Feature 5 -->
+            <div class="feature-card">
+                <div class="feature-ico">??</div>
+                <h3>Bank-Level Security</h3>
+                <p>Your photos and payment information are encrypted with 256-bit SSL technology. Your privacy is our top priority.</p>
+            </div>
+
+            <!-- Feature 6 -->
+            <div class="feature-card">
+                <div class="feature-ico">??</div>
+                <h3>Expert Customer Support</h3>
+                <p>Our dedicated team is available 24/7 via chat, email, or phone. We're here to help with any questions or concerns.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="stats-section">
+        <h2 class="section-title">By The Numbers</h2>
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Happy Customers</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">1M+</div>
+                <div class="stat-label">Prints Delivered</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">4.9?</div>
+                <div class="stat-label">Average Rating</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">15</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUALITY COMMITMENT -->
+    <section class="quality-section">
+        <div class="section-label">Quality Assurance</div>
+        <h2 class="section-title">Our Promise to You</h2>
+        <div class="quality-grid">
+            <div class="quality-content">
+                <h3>Every Print Is Inspected</h3>
+                <ul>
+                    <li>100% quality check before shipping</li>
+                    <li>Color-correction review on every order</li>
+                    <li>Damage-free packaging guaranteed</li>
+                    <li>Free reprints if you're not satisfied</li>
+                    <li>30-day satisfaction guarantee</li>
+                    <li>No questions asked returns</li>
+                </ul>
+            </div>
+            <div class="quality-visual">?</div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonial-section">
+        <div class="section-label">Customer Stories</div>
+        <h2 class="section-title">What Our Customers Say</h2>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-text">"The print quality exceeded my expectations. The colors are vibrant and the paper feels luxurious. Will definitely order again!"</div>
+                <div class="testimonial-author">Sarah M.</div>
+                <div class="testimonial-role">Verified Buyer</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-text">"Customer service was incredible. I had a question about sizing and they responded within minutes. Highly recommend MyImage!"</div>
+                <div class="testimonial-author">James R.</div>
+                <div class="testimonial-role">Verified Buyer</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-text">"Fast delivery, beautiful prints, and competitive pricing. I've used several printing services and MyImage is by far the best."</div>
+                <div class="testimonial-author">Emma L.</div>
+                <div class="testimonial-role">Verified Buyer</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <div class="cta-section">
+        <h2>Experience the MyImage Difference</h2>
+        <p>Join thousands of happy customers who trust us with their most precious memories. Start printing today.</p>
+        <div class="cta-actions">
+            <a asp-controller="Home" asp-action="Signup" class="btn-primary">? Create Free Account</a>
+            <a asp-controller="Home" asp-action="HowItWorks" class="btn-outline">Learn How It Works</a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">My<span>Image</span></div>
+        <p>© 2025 MyImage. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms</a>
+            <a href="#">Contact</a>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+@model MyImage.Models.User
+@{
+ ViewData["Title"] = "User Details";
+}
+<div>
+<Style>
+    /* Dashboard Layout */
+    .dashboard-wrapper {
+        display: flex;
+        min-height: 100vh;
+        gap: 20px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: 250px;
+        background: rgba(255,255,255,0.04);
+        border-right: 1px solid rgba(200,170,80,0.2);
+        padding: 25px 15px;
+        border-radius: 15px;
+    }
+
+        .sidebar h2 {
+            color: #f0e4b0;
+            font-size: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #c4b070;
+            text-decoration: none;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+            .sidebar a:hover {
+                background: rgba(200,170,80,0.15);
+                color: #f0e4b0;
+            }
+
+    /* Content */
+    .dashboard-content {
+        flex: 1;
+    }
+
+    /* Mobile */
+    @@media(max-width:768px) {
+        .dashboard-wrapper
+
+    {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    }
+</Style>
+
+</div>
+<div class="dashboard-wrapper">
+
+<div class="sidebar">
+
+    <h2>Admin Panel</h2>
+    <a asp-controller="Admin" asp-action="Dashboard">Dashboard</a>
+    <a asp-controller="AdminUsers" asp-action="Index">Users</a>
+    <a asp-controller="AdminOrders" asp-action="Index">Orders</a>
+    <a asp-controller="AdminPayments" asp-action="Index">Payments</a>
+    <a asp-controller="Admin" asp-action="AddPrintSize">Print Sizes</a>
+    <a asp-controller="Admin" asp-action="PrintSize">View Print Sizes</a>
+    <a asp-controller="Admin" asp-action="Logout">Logout</a>
+
+</div>
+    <div>
+<h2>User Details</h2>
+<div>
+ <dl class="row">
+ <dt class="col-sm-2">User ID</dt>
+ <dd class="col-sm-10">@Model.UserId</dd>
+ <dt class="col-sm-2">Full Name</dt>
+ <dd class="col-sm-10">@Model.FullName</dd>
+ <dt class="col-sm-2">Username</dt>
+ <dd class="col-sm-10">@Model.UserName</dd>
+ <dt class="col-sm-2">Email</dt>
+ <dd class="col-sm-10">@Model.Email</dd>
+ <dt class="col-sm-2">Created Date</dt>
+ <dd class="col-sm-10">@Model.CreatedAt?.ToString("yyyy-MM-dd")</dd>
+ <dt class="col-sm-2">Gender</dt>
+ <dd class="col-sm-10">@Model.Gender</dd>
+ <dt class="col-sm-2">Phone</dt>
+ <dd class="col-sm-10">@Model.PhoneNo</dd>
+ <dt class="col-sm-2">Address</dt>
+ <dd class="col-sm-10">@Model.Address</dd>
+ </dl>
+<a asp-action="Edit" asp-route-id="@Model.UserId" class="btn btn-primary">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>
+

@@ -1,0 +1,305 @@
+﻿@model MyImage.Models.Admin
+
+@{
+    ViewData["Title"] = "Signup";
+}
+
+<style>
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'Inter',sans-serif;
+        min-height: 100vh;
+        background: linear-gradient(135deg,#0d1b2a 0%,#1a2e45 60%,#0d1b2a 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .signup-wrapper {
+        width: 100%;
+        max-width: 550px;
+        padding: 1.5rem;
+        animation: slideUp .6s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    @@keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .signup-card {
+        background: rgba(255,255,255,.04);
+        border: 1px solid rgba(200,170,80,.25);
+        border-radius: 18px;
+        padding: 2.5rem;
+    }
+
+    .signup-logo {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .icon-circle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: rgba(200,170,80,.12);
+        border: 1.5px solid rgba(200,170,80,.45);
+        margin-bottom: 1rem;
+    }
+
+        .icon-circle svg {
+            width: 30px;
+            height: 30px;
+            stroke: #c8aa50;
+            fill: none;
+            stroke-width: 1.8;
+        }
+
+    .signup-title {
+        color: #f0e4b0;
+        font-size: 28px;
+        font-weight: 600;
+    }
+
+    .signup-subtitle {
+        color: rgba(200,170,80,.55);
+        font-size: 14px;
+        margin-top: 5px;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .control-label {
+        display: block;
+        font-size: 11px;
+        font-weight: 600;
+        color: rgba(200,170,80,.75);
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: .8px;
+    }
+
+    .input-wrapper {
+        position: relative;
+    }
+
+    .input-icon {
+        position: absolute;
+        left: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 18px;
+        height: 18px;
+        stroke: rgba(200,170,80,.45);
+        fill: none;
+        stroke-width: 1.8;
+    }
+
+    .form-control {
+        width: 100%;
+        height: 52px;
+        padding: 12px 14px 12px 42px;
+        border-radius: 10px;
+        border: 1px solid rgba(200,170,80,.2);
+        background: rgba(255,255,255,.06);
+        color: #f0e4b0;
+        font-size: 15px;
+        outline: none;
+        transition: .25s;
+    }
+
+        .form-control::placeholder {
+            color: rgba(200,170,80,.35);
+        }
+
+        .form-control:focus {
+            border-color: #c8aa50;
+            background: rgba(255,255,255,.08);
+        }
+
+            .form-control:focus ~ .input-icon {
+                stroke: #c8aa50;
+            }
+
+    .text-danger {
+        font-size: 12px;
+    }
+
+    .btn-primary {
+        width: 100%;
+        height: 52px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg,#c8aa50,#a8880a);
+        color: #0d1b2a;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .3s;
+    }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(200,170,80,.3);
+        }
+
+    .divider {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 20px 0;
+    }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(200,170,80,.15);
+        }
+
+        .divider span {
+            color: rgba(200,170,80,.35);
+            font-size: 11px;
+        }
+
+    .back-link {
+        display: block;
+        text-align: center;
+        text-decoration: none;
+        color: #c8aa50;
+        font-size: 14px;
+    }
+
+        .back-link:hover {
+            color: #f0e4b0;
+        }
+
+</style>
+
+<div class="mx-auto signup-wrapper">
+
+    <div class="signup-card">
+
+        <div class="signup-logo">
+
+            <div class="icon-circle">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4z" />
+                    <path d="M5 20a7 7 0 0 1 14 0" />
+                    <path d="M19 8v4" />
+                    <path d="M17 10h4" />
+                </svg>
+            </div>
+
+            <div class="signup-title">Create Account</div>
+            <div class="signup-subtitle">Join MyImage Today</div>
+
+        </div>
+
+        <form asp-action="Signup">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="form-group">
+                <label asp-for="FullName" class="control-label"></label>
+
+                <div class="input-wrapper">
+                    <input asp-for="FullName" class="form-control" placeholder="John Doe" />
+
+                    <svg class="input-icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M5 20a7 7 0 0 1 14 0" />
+                    </svg>
+                </div>
+
+                <span asp-validation-for="FullName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="UserName" class="control-label"></label>
+
+                <div class="input-wrapper">
+                    <input asp-for="UserName" class="form-control" placeholder="Username" />
+
+                    <svg class="input-icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M5 20a7 7 0 0 1 14 0" />
+                    </svg>
+                </div>
+
+                <span asp-validation-for="UserName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+
+                <div class="input-wrapper">
+                    <input asp-for="Email" type="email" class="form-control" placeholder="admin@example.com" />
+
+                    <svg class="input-icon" viewBox="0 0 24 24">
+                        <path d="M4 6h16v12H4z" />
+                        <path d="m4 7 8 6 8-6" />
+                    </svg>
+                </div>
+
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Password" class="control-label"></label>
+
+                <div class="input-wrapper">
+                    <input asp-for="Password" type="password" class="form-control" placeholder="Password" />
+
+                    <svg class="input-icon" viewBox="0 0 24 24">
+                        <rect x="5" y="11" width="14" height="9" />
+                        <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                    </svg>
+                </div>
+
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn-primary">
+                Create Account
+            </button>
+
+        </form>
+
+        <div class="divider">
+            <span>OR</span>
+        </div>
+
+        <a asp-action="Login" class="back-link">
+            Already have an account? Login
+        </a>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

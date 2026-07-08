@@ -1,0 +1,546 @@
+﻿@model MyImage.Models.ViewModels.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<style>
+    .dashboard-title {
+        font-size: 22px;
+        font-weight: 600;
+        color: #f0e4b0;
+        margin-bottom: 0.25rem;
+    }
+
+    .dashboard-sub {
+        font-size: 13px;
+        color: rgba(200, 170, 80, 0.5);
+        margin-bottom: 2rem;
+    }
+
+    /* Stat Cards */
+    .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(200, 170, 80, 0.18);
+        border-radius: 14px;
+        padding: 1.25rem 1.25rem 1rem;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.2s, border-color 0.2s;
+        animation: fadeUp 0.5s cubic-bezier(.22,1,.36,1) both;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(200, 170, 80, 0.35);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            border-radius: 14px 14px 0 0;
+        }
+
+        .stat-card.users::before {
+            background: linear-gradient(90deg, #c8aa50, #a8880a);
+        }
+
+        .stat-card.photos::before {
+            background: linear-gradient(90deg, #1d9e75, #0f6e56);
+        }
+
+        .stat-card.orders::before {
+            background: linear-gradient(90deg, #378add, #185fa5);
+        }
+
+        .stat-card.payments::before {
+            background: linear-gradient(90deg, #d85a30, #993c1d);
+        }
+
+        .stat-card.prints::before {
+            background: linear-gradient(90deg, #7f77dd, #534ab7);
+        }
+
+    .stat-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0.9rem;
+    }
+
+        .stat-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+    .stat-card.users .stat-icon {
+        background: rgba(200,170,80,0.12);
+    }
+
+        .stat-card.users .stat-icon svg {
+            stroke: #c8aa50;
+        }
+
+    .stat-card.photos .stat-icon {
+        background: rgba(29,158,117,0.12);
+    }
+
+        .stat-card.photos .stat-icon svg {
+            stroke: #1d9e75;
+        }
+
+    .stat-card.orders .stat-icon {
+        background: rgba(55,138,221,0.12);
+    }
+
+        .stat-card.orders .stat-icon svg {
+            stroke: #378add;
+        }
+
+    .stat-card.payments .stat-icon {
+        background: rgba(216,90,48,0.12);
+    }
+
+        .stat-card.payments .stat-icon svg {
+            stroke: #d85a30;
+        }
+
+    .stat-card.prints .stat-icon {
+        background: rgba(127,119,221,0.12);
+    }
+
+        .stat-card.prints .stat-icon svg {
+            stroke: #7f77dd;
+        }
+
+    .stat-label {
+        font-size: 11px;
+        font-weight: 500;
+        color: rgba(200, 170, 80, 0.55);
+        letter-spacing: 0.7px;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+    }
+
+    .stat-value {
+        font-size: 28px;
+        font-weight: 600;
+        color: #f0e4b0;
+        line-height: 1;
+    }
+
+    /* Recent Orders Table */
+    .orders-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(200, 170, 80, 0.18);
+        border-radius: 14px;
+        overflow: hidden;
+        animation: fadeUp 0.6s 0.1s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    .orders-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid rgba(200, 170, 80, 0.12);
+    }
+
+    .orders-header-title {
+        font-size: 14px;
+        font-weight: 500;
+        color: #f0e4b0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .orders-header-title svg {
+            width: 16px;
+            height: 16px;
+            stroke: #c8aa50;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+    .orders-badge {
+        font-size: 11px;
+        background: rgba(200, 170, 80, 0.12);
+        color: #c8aa50;
+        border: 1px solid rgba(200, 170, 80, 0.25);
+        border-radius: 20px;
+        padding: 2px 10px;
+    }
+
+    .orders-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .orders-table thead th {
+            padding: 10px 1.25rem;
+            font-size: 11px;
+            font-weight: 500;
+            color: rgba(200, 170, 80, 0.55);
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(200, 170, 80, 0.1);
+            text-align: left;
+        }
+
+        .orders-table tbody tr {
+            border-bottom: 1px solid rgba(200, 170, 80, 0.07);
+            transition: background 0.2s;
+        }
+
+            .orders-table tbody tr:last-child {
+                border-bottom: none;
+            }
+
+            .orders-table tbody tr:hover {
+                background: rgba(200, 170, 80, 0.04);
+            }
+
+        .orders-table td {
+            padding: 11px 1.25rem;
+            font-size: 13px;
+            color: #c4b070;
+        }
+
+    .order-id-badge {
+        display: inline-block;
+        background: rgba(200, 170, 80, 0.1);
+        color: #c8aa50;
+        border-radius: 6px;
+        padding: 2px 8px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 2.5rem;
+        color: rgba(200, 170, 80, 0.3);
+        font-size: 13px;
+    }
+
+        .empty-state svg {
+            width: 32px;
+            height: 32px;
+            stroke: rgba(200, 170, 80, 0.2);
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            display: block;
+            margin: 0 auto 0.75rem;
+        }
+
+    @@keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Dashboard Layout */
+    .dashboard-wrapper {
+        display: flex;
+        min-height: 100vh;
+        gap: 20px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: 250px;
+        background: rgba(255,255,255,0.04);
+        border-right: 1px solid rgba(200,170,80,0.2);
+        padding: 25px 15px;
+        border-radius: 15px;
+    }
+
+        .sidebar h2 {
+            color: #f0e4b0;
+            font-size: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #c4b070;
+            text-decoration: none;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+            .sidebar a:hover {
+                background: rgba(200,170,80,0.15);
+                color: #f0e4b0;
+            }
+
+    /* Content */
+    .dashboard-content {
+        flex: 1;
+    }
+
+</style>
+<div class="dashboard-wrapper">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h2>Admin Panel</h2>
+        <a asp-controller="Admin" asp-action="Dashboard">Dashboard</a>
+        <a asp-controller="AdminUsers" asp-action="Index">Users</a>
+        <a asp-controller="AdminOrders" asp-action="Index">Orders</a>
+        <a asp-controller="AdminPayments" asp-action="Index">Payments</a>
+        <a asp-controller="Admin" asp-action="AddPrintSize">Print Sizes</a>
+        <a asp-controller="Admin" asp-action="PrintSize">View Print Sizes</a>
+        <a asp-controller="Admin" asp-action="Logout">Logout</a>
+
+    </div>
+
+
+    <!-- Main Content -->
+    <div class="dashboard-content">
+<p class="dashboard-title">Admin Dashboard</p>
+<p class="dashboard-sub">Welcome back — here's what's happening today.</p>
+
+<!-- Stat Cards -->
+<div class="stat-grid">
+    <div class="stat-card users">
+        <div class="stat-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M21 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a9 9 0 0 0-9-9V3" />
+            </svg>
+        </div>
+        <p class="stat-label">Total Users</p>
+        <p class="stat-value">@Model.TotalUsers</p>
+    </div>
+
+    <div class="stat-card orders">
+        <div class="stat-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+        </div>
+        <p class="stat-label">Total Orders</p>
+        <p class="stat-value">@Model.TotalOrders</p>
+    </div>
+
+    <div class="stat-card payments">
+        <div class="stat-icon">
+            <svg viewBox="0 0 24 24">
+                <rect x="1" y="4" width="22" height="16" rx="2" />
+                <line x1="1" y1="10" x2="23" y2="10" />
+            </svg>
+        </div>
+        <p class="stat-label">Total Payments</p>
+        <p class="stat-value">@Model.TotalPayments</p>
+    </div>
+
+    <div class="stat-card payments">
+        <div class="stat-icon">
+            <svg viewBox="0 0 24 24">
+                <rect x="1" y="4" width="22" height="16" rx="2" />
+                <line x1="1" y1="10" x2="23" y2="10" />
+            </svg>
+        </div>
+        <p class="stat-label">Total Payment Amount</p>
+        <p class="stat-value">@Model.TotalPaymentAmount.ToString("C")</p>
+    </div>
+</div>
+
+<!-- Recent Users Table -->
+<div class="orders-card">
+    <div class="orders-header">
+        <span class="orders-header-title">
+            <svg viewBox="0 0 24 24">
+                <circle cx="9" cy="7" r="4" />
+                <path d="M21 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2" />
+            </svg>
+            Recent Users
+        </span>
+        <span class="orders-badge">Latest</span>
+    </div>
+    <table class="orders-table">
+        <thead>
+            <tr>
+                <th>User ID</th>
+                <th>Full Name</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Created Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.RecentUsers != null && Model.RecentUsers.Any())
+            {
+                foreach (var user in Model.RecentUsers)
+                {
+                    <tr>
+                        <td>@user.UserId</td>
+                        <td>@user.FullName</td>
+                        <td>@user.UserName</td>
+                        <td>@user.Email</td>
+                        <td>@user.CreatedAt?.ToString("yyyy-MM-dd")</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5">
+                        <div class="empty-state">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="12" y1="8" x2="12" y2="12" />
+                                <line x1="12" y1="16" x2="12.01" y2="16" />
+                            </svg>
+                            No recent users found.
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Recent Orders Table -->
+<div class="orders-card">
+    <div class="orders-header">
+        <span class="orders-header-title">
+            <svg viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14,2 14,8 20,8" />
+            </svg>
+            Recent Orders
+        </span>
+        <span class="orders-badge">Latest</span>
+    </div>
+    <table class="orders-table">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>User ID</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.RecentOrders != null && Model.RecentOrders.Any())
+            {
+                foreach (var order in Model.RecentOrders)
+                {
+                    <tr>
+                        <td><span class="order-id-badge">#@order.OrderId</span></td>
+                        <td>@order.UserId</td>
+                        <td>@order.OrderDate?.ToString("yyyy-MM-dd")</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="3">
+                        <div class="empty-state">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="12" y1="8" x2="12" y2="12" />
+                                <line x1="12" y1="16" x2="12.01" y2="16" />
+                            </svg>
+                            No recent orders found.
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Recent Payments Table -->
+<div class="orders-card" style="margin-top:2rem;">
+    <div class="orders-header">
+        <span class="orders-header-title">
+            <svg viewBox="0 0 24 24">
+                <rect x="1" y="4" width="22" height="16" rx="2" />
+                <line x1="1" y1="10" x2="23" y2="10" />
+            </svg>
+            Recent Payments
+        </span>
+        <span class="orders-badge">Latest</span>
+    </div>
+    <table class="orders-table">
+        <thead>
+            <tr>
+                <th>Payment ID</th>
+                <th>Order ID</th>
+                <th>Method</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.RecentPayments != null && Model.RecentPayments.Any())
+            {
+                foreach (var payment in Model.RecentPayments)
+                {
+                    <tr>
+                        <td><span class="order-id-badge">#@payment.PaymentId</span></td>
+                        <td>@payment.OrderId</td>
+                        <td>@payment.PaymentMethod</td>
+                        <td>@payment.PaymentStatus</td>
+                        <td>@payment.PaymentDate?.ToString("yyyy-MM-dd")</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5">
+                        <div class="empty-state">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="12" y1="8" x2="12" y2="12" />
+                                <line x1="12" y1="16" x2="12.01" y2="16" />
+                            </svg>
+                            No recent payments found.
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+    </div>
+</div>
